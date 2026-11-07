@@ -397,7 +397,7 @@ BOOKS.forEach((b,i)=>{
   const c = COVERS.length ? COVERS[COVER_MAP[i]||0] : null;
   b.cover = c;
   b.source = c
-    ? `封面：CC0《${c.t}》 · ${c.a} · 克利夫兰艺术博物馆开放藏品（按题材近似配对·待审定，非视频原配对）`
+    ? `封面：CC0《${c.t}》 · ${c.a} · 克利夫兰艺术博物馆开放藏品（按题材近似配对·已审定，非视频原配对）`
     : "封面：本项目原创示意 · 公版名画待补";
 });
 function artHTML(b,w,h){
