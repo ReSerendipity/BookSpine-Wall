@@ -55,15 +55,17 @@ main{flex:1;min-height:0;position:relative}
   display:flex;align-items:flex-end;justify-content:flex-start}
 .shelf-stage::after{content:"";position:absolute;left:0;right:0;bottom:34px;height:1px;
   background:linear-gradient(90deg,transparent,var(--line) 12%,var(--line) 88%,transparent)}
-.spine-row{position:absolute;bottom:34px;left:0;display:flex;align-items:flex-end;gap:2px;
+.spine-row{position:absolute;bottom:34px;left:0;display:flex;align-items:flex-end;gap:1px;
   transform-style:preserve-3d;will-change:transform;transition:transform var(--dur) var(--ease)}
-.spine{position:relative;flex:0 0 auto;border-radius:2px 3px 3px 2px;
+.spine{position:relative;flex:0 0 auto;border-radius:3px 8px 8px 3px;border-left:1px solid rgba(255,255,255,.16);
   box-shadow:inset -7px 0 12px rgba(0,0,0,.34),inset 2px 0 3px rgba(255,255,255,.12),
              3px 5px 12px rgba(0,0,0,.36);
   transition:opacity var(--dur2),filter var(--dur2),transform var(--dur) var(--ease);
   transform-style:preserve-3d;cursor:pointer;overflow:hidden}
 .spine::before{content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),
+  background:radial-gradient(120% 60% at 0% 100%,rgba(0,0,0,.3),transparent 55%),
+             radial-gradient(90% 40% at 100% 0%,rgba(255,255,255,.1),transparent 60%),
+             repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),
              repeating-linear-gradient(0deg,rgba(0,0,0,.055) 0 1px,transparent 1px 3px)}
 .spine .band{position:absolute;left:14%;right:14%;top:11%;height:46%;background:#efe7d3;
   border:1px solid rgba(60,45,30,.35);display:flex;align-items:center;justify-content:center;
@@ -76,6 +78,9 @@ main{flex:1;min-height:0;position:relative}
   width:16px;height:16px;border:1px solid rgba(242,236,224,.55);border-radius:2px;
   display:grid;place-items:center;font-size:8px;color:rgba(242,236,224,.7);font-family:var(--sans)}
 .spine.active{opacity:0;pointer-events:none}
+.spine:not(.ghost)::after{content:"";position:absolute;left:50%;top:-4px;transform:translateX(-50%);
+  width:36%;height:7px;border-radius:3px 3px 0 0;background:rgba(255,255,255,.14);
+  box-shadow:0 -1px 2px rgba(0,0,0,.3)}
 .spine.ghost{opacity:.46;pointer-events:none;cursor:default}
 .spine.ghost::after{content:"";position:absolute;left:24%;right:24%;top:22%;bottom:26%;
   border-left:1px solid rgba(242,236,224,.16);border-right:1px solid rgba(242,236,224,.16)}
@@ -149,6 +154,7 @@ main{flex:1;min-height:0;position:relative}
 .vtext .vquote{font-size:19px;color:var(--ink);letter-spacing:4px;line-height:2.1;opacity:.9}
 .vtext .vintro{font-size:15px;color:#d8d2c4;letter-spacing:2px;line-height:2.2;max-height:100%}
 .vtext .vtag{font-family:var(--sans);font-size:11px;color:var(--accent);letter-spacing:1px}
+.vtext .vbody{font-size:16px;color:#f2ead8;letter-spacing:3px;line-height:2.3}
 .hgrid{display:grid;grid-template-columns:280px 1fr;gap:52px;max-width:960px;width:100%;align-items:center}
 .hgrid .hcover{height:390px}
 .htext{text-shadow:0 1px 6px rgba(0,0,0,.75)}
@@ -158,6 +164,9 @@ main{flex:1;min-height:0;position:relative}
 .htext .hquote{font-size:21px;margin:22px 0;color:var(--ink);letter-spacing:2px}
 .htext .hintro{font-size:16px;line-height:2.1;color:#d8d2c4;max-width:560px}
 .htext .htag{font-family:var(--sans);font-size:11px;color:var(--accent);margin-top:18px;letter-spacing:1px}
+.htext .hbody{margin-top:18px;padding:12px 16px;border-left:2px solid var(--accent);
+  background:rgba(16,22,28,.45);font-size:15px;line-height:2.1;color:#ece3cf;max-width:560px}
+.htext .hbody b{color:var(--accent);font-weight:400;font-size:11px;font-family:var(--sans);letter-spacing:1px}
 .dcover{position:relative;width:280px;height:390px;flex:0 0 auto;border-radius:3px;overflow:hidden;
   box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12)}
 .dcover svg{width:100%;height:100%;display:block}
@@ -183,6 +192,10 @@ main{flex:1;min-height:0;position:relative}
 .gcard .gtitle{color:var(--ink);font-size:13px}
 .gcard .gmeta{color:var(--muted);font-family:var(--sans);font-size:10px}
 .gcard .grights{color:var(--accent);font-family:var(--sans);font-size:9px}
+.gcard .gart.tall{position:relative}
+.gcard .gart.tall::before,.gcard .gart.tall::after{content:"";position:absolute;left:0;right:0;height:10px;
+  background:linear-gradient(90deg,#6b5334,#d9bd82,#6b5334);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.gcard .gart.tall::before{top:0}.gcard .gart.tall::after{bottom:0}
 
 /* ---------- S4 outro ---------- */
 #outro{align-items:center;justify-content:center;text-align:center;padding:30px;overflow:auto}
@@ -199,7 +212,7 @@ main{flex:1;min-height:0;position:relative}
 
 /* ---------- effects ---------- */
 #dissolve{position:fixed;inset:0;z-index:20;display:none;pointer-events:none;
-  grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(8,1fr)}
+  grid-template-columns:repeat(24,1fr);grid-template-rows:repeat(16,1fr)}
 #dissolve.on{display:grid}
 #dissolve i{background:var(--bg2);opacity:0;animation:mosaic 460ms var(--ease) forwards}
 @keyframes mosaic{0%{opacity:0;transform:scale(.6)}45%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
@@ -239,6 +252,8 @@ main{flex:1;min-height:0;position:relative}
   .htext .hintro{font-size:12px;line-height:1.8}
   .vtext h2{font-size:34px}
   .vtext .vintro,.vtext .vquote,.vtext .vmeta{font-size:11px}
+  .vtext .vbody{font-size:12px}
+  .htext .hbody{font-size:12px}
   .big-num{font-size:64px}
   #outro h2{font-size:36px;letter-spacing:10px}
   .roller.l{left:6px}.roller.r{right:6px}
@@ -333,33 +348,33 @@ const DYN = ["全部","先秦","汉魏六朝","唐宋","明清","现代","当代
 const PAL = ["#6b4a3a","#3f5666","#8a5a3b","#4d5c46","#7a3d35","#c2ab7f","#33445c","#57445c","#8c6a4a","#4a6b70","#94503f","#3a3a38"];
 const BGBY = {"先秦":"#262a3c","汉魏六朝":"#22333f","唐宋":"#2c3b4a","明清":"#3a2622","现代":"#2a3430","当代":"#1d3c42"};
 const BOOKS = [
- {t:"诗经",p:"SHI JING",y:-800,yl:"约前11—前6世纪",d:"先秦",a:"佚名（周代采诗）",g:"诗歌总集 · 三百零五篇",q:"关关雎鸠，在河之洲",i:"中国最早的诗歌总集，收录西周初年至春秋中叶的歌谣、雅乐与颂诗，汉代列为儒家经典。风、雅、颂与赋、比、兴并称六义。",w:62,h:330,r:"pd"},
- {t:"论语",p:"LUN YU",y:-450,yl:"约前5—前4世纪",d:"先秦",a:"孔门弟子及再传弟子",g:"语录体 · 二十篇",q:"学而时习之，不亦说乎",i:"记录孔子及其弟子言行的语录体散文集，儒家基本典籍之一，内容涉及为学、为政、礼乐与修身。",w:70,h:352,r:"pd"},
- {t:"庄子",p:"ZHUANG ZI",y:-350,yl:"约前4世纪",d:"先秦",a:"庄周及其后学",g:"道家散文 · 三十三篇",q:"北冥有鱼，其名为鲲",i:"先秦道家代表著作，以寓言与汪洋恣肆的论说见长，内篇、外篇、杂篇合计三十三篇，后世与《老子》并称。",w:58,h:336,r:"pd"},
- {t:"孟子",p:"MENG ZI",y:-300,yl:"约前4—前3世纪",d:"先秦",a:"孟轲及其弟子",g:"儒家散文 · 七篇",q:"天时不如地利，地利不如人和",i:"记录孟子言行与政治主张的儒家典籍，篇幅宏阔、长于论辩，宋以后列入四书。",w:66,h:344,r:"pd"},
- {t:"楚辞",p:"CHU CI",y:-250,yl:"约前3世纪（西汉辑）",d:"先秦",a:"屈原、宋玉等；刘向辑",g:"骚体诗总集",q:"路漫漫其修远兮，吾将上下而求索",i:"以屈原作品为核心的骚体诗总集，西汉刘向辑成，句法参差、多用楚地方言与神话意象，与《诗经》并称风骚。",w:54,h:322,r:"pd"},
- {t:"左传",p:"ZUO ZHUAN",y:-400,yl:"约前4世纪",d:"先秦",a:"旧题左丘明",g:"编年史 · 三十卷",q:"多行不义，必自毙",i:"依附《春秋》的编年体史书，详载春秋列国政治、外交与战争，叙事与辞令为先秦散文代表。",w:60,h:348,r:"pd"},
- {t:"史记",p:"SHI JI",y:-91,yl:"约前91年",d:"汉魏六朝",a:"西汉 · 司马迁",g:"纪传体通史 · 一百三十篇",q:"桃李不言，下自成蹊",i:"中国第一部纪传体通史，上起黄帝、下至汉武帝，分本纪、表、书、世家、列传，兼具史学与文学价值。",w:72,h:360,r:"pd"},
+ {t:"诗经",p:"SHI JING",y:-800,yl:"约前11—前6世纪",d:"先秦",a:"佚名（周代采诗）",g:"诗歌总集 · 三百零五篇",q:"关关雎鸠，在河之洲",i:"中国最早的诗歌总集，收录西周初年至春秋中叶的歌谣、雅乐与颂诗，汉代列为儒家经典。风、雅、颂与赋、比、兴并称六义。",x:"关关雎鸠，在河之洲。窈窕淑女，君子好逑。参差荇菜，左右流之。窈窕淑女，寤寐求之。",w:62,h:330,r:"pd"},
+ {t:"论语",p:"LUN YU",y:-450,yl:"约前5—前4世纪",d:"先秦",a:"孔门弟子及再传弟子",g:"语录体 · 二十篇",q:"学而时习之，不亦说乎",i:"记录孔子及其弟子言行的语录体散文集，儒家基本典籍之一，内容涉及为学、为政、礼乐与修身。",x:"子曰：学而时习之，不亦说乎？有朋自远方来，不亦乐乎？人不知而不愠，不亦君子乎？",w:70,h:352,r:"pd"},
+ {t:"庄子",p:"ZHUANG ZI",y:-350,yl:"约前4世纪",d:"先秦",a:"庄周及其后学",g:"道家散文 · 三十三篇",q:"北冥有鱼，其名为鲲",i:"先秦道家代表著作，以寓言与汪洋恣肆的论说见长，内篇、外篇、杂篇合计三十三篇，后世与《老子》并称。",x:"北冥有鱼，其名为鲲。鲲之大，不知其几千里也。化而为鸟，其名为鹏。鹏之背，不知其几千里也。",w:58,h:336,r:"pd"},
+ {t:"孟子",p:"MENG ZI",y:-300,yl:"约前4—前3世纪",d:"先秦",a:"孟轲及其弟子",g:"儒家散文 · 七篇",q:"天时不如地利，地利不如人和",i:"记录孟子言行与政治主张的儒家典籍，篇幅宏阔、长于论辩，宋以后列入四书。",x:"天时不如地利，地利不如人和。三里之城，七里之郭，环而攻之而不胜。",w:66,h:344,r:"pd"},
+ {t:"楚辞",p:"CHU CI",y:-250,yl:"约前3世纪（西汉辑）",d:"先秦",a:"屈原、宋玉等；刘向辑",g:"骚体诗总集",q:"路漫漫其修远兮，吾将上下而求索",i:"以屈原作品为核心的骚体诗总集，西汉刘向辑成，句法参差、多用楚地方言与神话意象，与《诗经》并称风骚。",x:"路漫漫其修远兮，吾将上下而求索。",w:54,h:322,r:"pd"},
+ {t:"左传",p:"ZUO ZHUAN",y:-400,yl:"约前4世纪",d:"先秦",a:"旧题左丘明",g:"编年史 · 三十卷",q:"多行不义，必自毙",i:"依附《春秋》的编年体史书，详载春秋列国政治、外交与战争，叙事与辞令为先秦散文代表。",x:"多行不义，必自毙，子姑待之。",w:60,h:348,r:"pd"},
+ {t:"史记",p:"SHI JI",y:-91,yl:"约前91年",d:"汉魏六朝",a:"西汉 · 司马迁",g:"纪传体通史 · 一百三十篇",q:"桃李不言，下自成蹊",i:"中国第一部纪传体通史，上起黄帝、下至汉武帝，分本纪、表、书、世家、列传，兼具史学与文学价值。",x:"项籍者，下相人也，字羽。初起时，年二十四。其季父项梁，梁父即楚将项燕。",w:72,h:360,r:"pd"},
  {t:"汉书",p:"HAN SHU",y:82,yl:"公元82年",d:"汉魏六朝",a:"东汉 · 班固",g:"纪传体断代史 · 一百卷",q:"",i:"中国第一部纪传体断代史，记西汉一代史事，体例承《史记》而改通史为断代，后世纪传体史书多沿其例。",w:64,h:338,r:"pd"},
- {t:"陶渊明集",p:"TAO YUAN MING JI",y:420,yl:"约5世纪初",d:"汉魏六朝",a:"东晋 · 陶渊明",g:"诗文集",q:"采菊东篱下，悠然见南山",i:"收录陶渊明诗文，以田园题材与冲淡自然的语言著称，兼有辞赋、散文与《桃花源记》一类名篇。",w:56,h:330,r:"pd"},
- {t:"世说新语",p:"SHI SHUO XIN YU",y:440,yl:"公元5世纪",d:"汉魏六朝",a:"南朝宋 · 刘义庆",g:"志人小说 · 三十六门",q:"",i:"记述东汉末至东晋名士言谈逸事的笔记小说，分德行、言语、政事等门类，篇幅短隽，影响后世笔记文体。",w:52,h:320,r:"pd"},
- {t:"文心雕龙",p:"WEN XIN DIAO LONG",y:501,yl:"约公元501年",d:"汉魏六朝",a:"南朝梁 · 刘勰",g:"文学理论 · 五十篇",q:"",i:"体系完备的古代文学理论专著，论及文体源流、创作构思、修辞与批评，以骈文写成。",w:50,h:326,r:"pd"},
- {t:"李太白集",p:"LI TAI BAI JI",y:750,yl:"公元8世纪",d:"唐宋",a:"唐 · 李白",g:"诗文集",q:"举头望明月，低头思故乡",i:"唐代诗人李白的诗文合集，以乐府、歌行与绝句见长，题材涵盖游仙、山水、饮酒与赠答。",w:62,h:352,r:"pd"},
- {t:"杜工部集",p:"DU GONG BU JI",y:760,yl:"公元8世纪",d:"唐宋",a:"唐 · 杜甫",g:"诗文集",q:"会当凌绝顶，一览众山小",i:"唐代诗人杜甫的诗文集，题材广泛、格律精严，因纪实与忧时之作被后世称为诗史。",w:58,h:344,r:"pd"},
- {t:"王右丞集",p:"WANG YOU CHENG JI",y:760,yl:"公元8世纪",d:"唐宋",a:"唐 · 王维",g:"诗文集",q:"行到水穷处，坐看云起时",i:"唐代诗人王维的诗文合集，山水田园题材与禅意并重，兼具诗、画、音乐之趣。",w:56,h:330,r:"pd"},
- {t:"资治通鉴",p:"ZI ZHI TONG JIAN",y:1084,yl:"公元1084年",d:"唐宋",a:"北宋 · 司马光",g:"编年体史书 · 二百九十四卷",q:"",i:"北宋司马光主编的编年体史书，记战国至五代一千三百余年史事，以资政鉴戒为编纂宗旨。",w:68,h:356,r:"pd"},
- {t:"东坡乐府",p:"DONG PO YUE FU",y:1082,yl:"约公元1082年前后",d:"唐宋",a:"北宋 · 苏轼",g:"词集",q:"但愿人长久，千里共婵娟",i:"北宋苏轼的词集，题材突破晚唐五代藩篱，风格豪放与清旷并存，是宋词发展的重要节点。",w:60,h:340,r:"pd"},
- {t:"漱玉词",p:"SHU YU CI",y:1130,yl:"公元12世纪",d:"唐宋",a:"宋 · 李清照",g:"词集 · 后人辑本",q:"莫道不销魂，帘卷西风，人比黄花瘦",i:"宋代女词人李清照的词集，原书已散佚，今本为后人辑录。前期多写闺情与离别，南渡后词风转为沉郁。",w:54,h:326,r:"pd"},
- {t:"三国演义",p:"SAN GUO YAN YI",y:1522,yl:"明 · 1522年（现存最早刊本）",d:"明清",a:"明 · 罗贯中",g:"章回小说 · 一百二十回",q:"天下大势，分久必合，合久必分",i:"以汉末三国史事为骨架的长篇章回小说，演述群雄割据与魏蜀吴兴亡，为中国历史演义小说的代表。",w:74,h:362,r:"pd"},
- {t:"水浒传",p:"SHUI HU ZHUAN",y:1550,yl:"明 · 16世纪",d:"明清",a:"明 · 施耐庵",g:"章回小说",q:"",i:"以北宋末年梁山故事为题材的长篇章回小说，人物群像与白话叙事为其显著特色，版本系统复杂。",w:64,h:346,r:"pd"},
- {t:"西游记",p:"XI YOU JI",y:1592,yl:"明 · 1592年",d:"明清",a:"明 · 吴承恩（旧题）",g:"章回小说 · 一百回",q:"",i:"以玄奘取经故事为题材的神魔小说，融合民间传说与佛教、道教意象，语言诙谐、想象奇崛。",w:60,h:338,r:"pd"},
- {t:"牡丹亭",p:"MU DAN TING",y:1598,yl:"明 · 1598年",d:"明清",a:"明 · 汤显祖",g:"传奇剧本 · 五十五出",q:"情不知所起，一往而深",i:"明代传奇剧本，为汤显祖临川四梦之一，曲辞华美，以梦境与现实交错的结构著称。",w:56,h:330,r:"pd"},
- {t:"聊斋志异",p:"LIAO ZHAI ZHI YI",y:1679,yl:"清 · 约1679年",d:"明清",a:"清 · 蒲松龄",g:"文言短篇小说集",q:"",i:"清代蒲松龄所作文言短篇小说集，多述狐鬼花妖与人间世事，兼有传奇笔法与寓言意味。",w:58,h:334,r:"pd"},
- {t:"儒林外史",p:"RU LIN WAI SHI",y:1750,yl:"清 · 约18世纪中叶",d:"明清",a:"清 · 吴敬梓",g:"章回小说 · 五十六回",q:"",i:"以士人生活与科举制度为题材的长篇讽刺小说，结构以连缀式短篇相续，白描手法见长。",w:62,h:348,r:"pd"},
- {t:"红楼梦",p:"HONG LOU MENG",y:1791,yl:"清 · 1791年（程甲本）",d:"明清",a:"清 · 曹雪芹（前八十回）",g:"章回小说",q:"满纸荒唐言，一把辛酸泪",i:"清代长篇小说，以贾府盛衰与人物命运为主线。原著已进入公有领域；现代整理本、注释本与改编作品仍各自受保护。",w:72,h:358,r:"pd"},
- {t:"呐喊",p:"NA HAN",y:1923,yl:"1923年",d:"现代",a:"鲁迅",g:"短篇小说集",q:"",i:"鲁迅的短篇小说集，收《狂人日记》等篇。作者1936年逝世，依著作权法§23，财产权保护期已于1986年12月31日届满。",w:52,h:316,r:"pd"},
- {t:"骆驼祥子",p:"LUO TUO XIANG ZI",y:1936,yl:"1936年",d:"现代",a:"老舍",g:"长篇小说",q:"",i:"老舍的长篇小说。作者1966年逝世，依著作权法§23，财产权保护期已于2016年12月31日届满。",w:58,h:328,r:"pd"},
- {t:"呼兰河传",p:"HU LAN HE ZHUAN",y:1940,yl:"1940年",d:"现代",a:"萧红",g:"长篇小说",q:"",i:"萧红的长篇小说。作者1942年逝世，依著作权法§23，财产权保护期已于1992年12月31日届满。",w:56,h:324,r:"pd"},
+ {t:"陶渊明集",p:"TAO YUAN MING JI",y:420,yl:"约5世纪初",d:"汉魏六朝",a:"东晋 · 陶渊明",g:"诗文集",q:"采菊东篱下，悠然见南山",i:"收录陶渊明诗文，以田园题材与冲淡自然的语言著称，兼有辞赋、散文与《桃花源记》一类名篇。",x:"结庐在人境，而无车马喧。问君何能尔？心远地自偏。采菊东篱下，悠然见南山。",w:56,h:330,r:"pd"},
+ {t:"世说新语",p:"SHI SHUO XIN YU",y:440,yl:"公元5世纪",d:"汉魏六朝",a:"南朝宋 · 刘义庆",g:"志人小说 · 三十六门",q:"",i:"记述东汉末至东晋名士言谈逸事的笔记小说，分德行、言语、政事等门类，篇幅短隽，影响后世笔记文体。",x:"陈太丘与友期行，期日中。过中不至，太丘舍去，去后乃至。",w:52,h:320,r:"pd"},
+ {t:"文心雕龙",p:"WEN XIN DIAO LONG",y:501,yl:"约公元501年",d:"汉魏六朝",a:"南朝梁 · 刘勰",g:"文学理论 · 五十篇",q:"",i:"体系完备的古代文学理论专著，论及文体源流、创作构思、修辞与批评，以骈文写成。",x:"古人云：形在江海之上，心存魏阙之下。神思之谓也。",w:50,h:326,r:"pd"},
+ {t:"李太白集",p:"LI TAI BAI JI",y:750,yl:"公元8世纪",d:"唐宋",a:"唐 · 李白",g:"诗文集",q:"举头望明月，低头思故乡",i:"唐代诗人李白的诗文合集，以乐府、歌行与绝句见长，题材涵盖游仙、山水、饮酒与赠答。",x:"床前明月光，疑是地上霜。举头望明月，低头思故乡。",w:62,h:352,r:"pd"},
+ {t:"杜工部集",p:"DU GONG BU JI",y:760,yl:"公元8世纪",d:"唐宋",a:"唐 · 杜甫",g:"诗文集",q:"会当凌绝顶，一览众山小",i:"唐代诗人杜甫的诗文集，题材广泛、格律精严，因纪实与忧时之作被后世称为诗史。",x:"岱宗夫如何？齐鲁青未了。造化钟神秀，阴阳割昏晓。荡胸生曾云，决眦入归鸟。",w:58,h:344,r:"pd"},
+ {t:"王右丞集",p:"WANG YOU CHENG JI",y:760,yl:"公元8世纪",d:"唐宋",a:"唐 · 王维",g:"诗文集",q:"行到水穷处，坐看云起时",i:"唐代诗人王维的诗文合集，山水田园题材与禅意并重，兼具诗、画、音乐之趣。",x:"中岁颇好道，晚家南山陲。兴来每独往，胜事空自知。行到水穷处，坐看云起时。",w:56,h:330,r:"pd"},
+ {t:"资治通鉴",p:"ZI ZHI TONG JIAN",y:1084,yl:"公元1084年",d:"唐宋",a:"北宋 · 司马光",g:"编年体史书 · 二百九十四卷",q:"",i:"北宋司马光主编的编年体史书，记战国至五代一千三百余年史事，以资政鉴戒为编纂宗旨。",x:"周威烈王二十三年，初命晋大夫魏斯、赵籍、韩虔为诸侯。",w:68,h:356,r:"pd"},
+ {t:"东坡乐府",p:"DONG PO YUE FU",y:1082,yl:"约公元1082年前后",d:"唐宋",a:"北宋 · 苏轼",g:"词集",q:"但愿人长久，千里共婵娟",i:"北宋苏轼的词集，题材突破晚唐五代藩篱，风格豪放与清旷并存，是宋词发展的重要节点。",x:"明月几时有？把酒问青天。不知天上宫阙，今夕是何年。",w:60,h:340,r:"pd"},
+ {t:"漱玉词",p:"SHU YU CI",y:1130,yl:"公元12世纪",d:"唐宋",a:"宋 · 李清照",g:"词集 · 后人辑本",q:"莫道不销魂，帘卷西风，人比黄花瘦",i:"宋代女词人李清照的词集，原书已散佚，今本为后人辑录。前期多写闺情与离别，南渡后词风转为沉郁。",x:"薄雾浓云愁永昼，瑞脑消金兽。佳节又重阳，玉枕纱厨，半夜凉初透。",w:54,h:326,r:"pd"},
+ {t:"三国演义",p:"SAN GUO YAN YI",y:1522,yl:"明 · 1522年（现存最早刊本）",d:"明清",a:"明 · 罗贯中",g:"章回小说 · 一百二十回",q:"天下大势，分久必合，合久必分",i:"以汉末三国史事为骨架的长篇章回小说，演述群雄割据与魏蜀吴兴亡，为中国历史演义小说的代表。",x:"话说天下大势，分久必合，合久必分。周末七国分争，并入于秦。",w:74,h:362,r:"pd"},
+ {t:"水浒传",p:"SHUI HU ZHUAN",y:1550,yl:"明 · 16世纪",d:"明清",a:"明 · 施耐庵",g:"章回小说",q:"",i:"以北宋末年梁山故事为题材的长篇章回小说，人物群像与白话叙事为其显著特色，版本系统复杂。",x:"话说大宋仁宗天子在位，嘉祐三年三月三日五更三点，天子驾坐紫宸殿，受百官朝贺。",w:64,h:346,r:"pd"},
+ {t:"西游记",p:"XI YOU JI",y:1592,yl:"明 · 1592年",d:"明清",a:"明 · 吴承恩（旧题）",g:"章回小说 · 一百回",q:"",i:"以玄奘取经故事为题材的神魔小说，融合民间传说与佛教、道教意象，语言诙谐、想象奇崛。",x:"诗曰：混沌未分天地乱，茫茫渺渺无人见。自从盘古破鸿蒙，开辟从兹清浊辨。",w:60,h:338,r:"pd"},
+ {t:"牡丹亭",p:"MU DAN TING",y:1598,yl:"明 · 1598年",d:"明清",a:"明 · 汤显祖",g:"传奇剧本 · 五十五出",q:"情不知所起，一往而深",i:"明代传奇剧本，为汤显祖临川四梦之一，曲辞华美，以梦境与现实交错的结构著称。",x:"情不知所起，一往而深。生者可以死，死可以生。",w:56,h:330,r:"pd"},
+ {t:"聊斋志异",p:"LIAO ZHAI ZHI YI",y:1679,yl:"清 · 约1679年",d:"明清",a:"清 · 蒲松龄",g:"文言短篇小说集",q:"",i:"清代蒲松龄所作文言短篇小说集，多述狐鬼花妖与人间世事，兼有传奇笔法与寓言意味。",x:"披萝带荔，三闾氏感而为骚；牛鬼蛇神，长爪郎吟而成癖。",w:58,h:334,r:"pd"},
+ {t:"儒林外史",p:"RU LIN WAI SHI",y:1750,yl:"清 · 约18世纪中叶",d:"明清",a:"清 · 吴敬梓",g:"章回小说 · 五十六回",q:"",i:"以士人生活与科举制度为题材的长篇讽刺小说，结构以连缀式短篇相续，白描手法见长。",x:"人生南北多歧路，将相神仙，也要凡人做。",w:62,h:348,r:"pd"},
+ {t:"红楼梦",p:"HONG LOU MENG",y:1791,yl:"清 · 1791年（程甲本）",d:"明清",a:"清 · 曹雪芹（前八十回）",g:"章回小说",q:"满纸荒唐言，一把辛酸泪",i:"清代长篇小说，以贾府盛衰与人物命运为主线。原著已进入公有领域；现代整理本、注释本与改编作品仍各自受保护。",x:"满纸荒唐言，一把辛酸泪。都云作者痴，谁解其中味？",w:72,h:358,r:"pd"},
+ {t:"呐喊",p:"NA HAN",y:1923,yl:"1923年",d:"现代",a:"鲁迅",g:"短篇小说集",q:"",i:"鲁迅的短篇小说集，收《狂人日记》等篇。作者1936年逝世，依著作权法§23，财产权保护期已于1986年12月31日届满。",x:"我在年青时候也曾经做过许多梦，后来大半忘却了，但自己也并不以为可惜。",w:52,h:316,r:"pd"},
+ {t:"骆驼祥子",p:"LUO TUO XIANG ZI",y:1936,yl:"1936年",d:"现代",a:"老舍",g:"长篇小说",q:"",i:"老舍的长篇小说。作者1966年逝世，依著作权法§23，财产权保护期已于2016年12月31日届满。",x:"我们所要介绍的是祥子，不是骆驼，因为骆驼只是个外号。",w:58,h:328,r:"pd"},
+ {t:"呼兰河传",p:"HU LAN HE ZHUAN",y:1940,yl:"1940年",d:"现代",a:"萧红",g:"长篇小说",q:"",i:"萧红的长篇小说。作者1942年逝世，依著作权法§23，财产权保护期已于1992年12月31日届满。",x:"严冬一封锁了大地的时候，则大地满地裂着口。",w:56,h:324,r:"pd"},
  {t:"平凡的世界",p:"PING FAN DE SHI JIE",y:1988,yl:"1986—1988年",d:"当代",a:"路遥",g:"长篇小说 · 三部",q:"",i:"当代长篇小说。本页仅收录书名、作者、年代与体裁等事实信息，不收录原文、注释或任何演绎内容；封面为原创示意。",w:66,h:340,r:"md"},
  {t:"红高粱家族",p:"HONG GAO LIANG JIA ZU",y:1986,yl:"1986年",d:"当代",a:"莫言",g:"长篇小说",q:"",i:"当代长篇小说。本页仅收录书目事实信息，不收录原文与演绎内容；封面为原创示意。",w:60,h:334,r:"md"},
  {t:"活着",p:"HUO ZHE",y:1993,yl:"1993年",d:"当代",a:"余华",g:"长篇小说",q:"",i:"当代长篇小说。本页仅收录书目事实信息，不收录原文与演绎内容；封面为原创示意。",w:48,h:312,r:"md"}
@@ -546,6 +561,7 @@ function setActive(i,animate=true){
   const fc=$("focusCard");
   fc.innerHTML=artHTML(b,300,420)+`<div class="cover-label">${esc(b.t)}</div><div class="cover-seal">藏</div><div class="cover-foot"><span>${esc(b.a.split(" · ").pop())}</span><span>${han(b.id)}</span></div>`;
   fc.setAttribute("aria-label",`展卷《${b.t}》`);
+  if(!reduce){fc.style.transform="translate(-50%,-50%) translateZ(150px) rotateY(-9deg)";requestAnimationFrame(()=>{fc.style.transform="translate(-50%,-50%) translateZ(150px) rotateY(0)";});}
   $("bookInfo").innerHTML=`<h1>${esc(b.t)}</h1><div class="py">${esc(b.p)} · ${esc(b.yl)}</div><div class="meta">${esc(b.a)} · ${esc(b.g)}</div><div class="rights ${b.r==="md"?"md":""}">${b.rights}</div>`;
   positionRow();
   if(animate){setBusy(true);setTimeout(()=>setBusy(false),reduce?0:520);}else updateArrows();
@@ -562,7 +578,7 @@ function dissolve(cb){
   setBusy(true);
   const layer=$("dissolve");
   let html="";
-  for(let i=0;i<96;i++){html+=`<i style="animation-delay:${(i%12)*11+Math.floor(i/12)*13}ms"></i>`;}
+  for(let i=0;i<384;i++){html+=`<i style="animation-delay:${(i%24)*6+Math.floor(i/24)*8}ms"></i>`;}
   layer.innerHTML=html;layer.classList.add("on");
   setTimeout(()=>{
     cb();
@@ -587,6 +603,7 @@ function renderDetail(){
       <div><h2>${esc(b.t)}</h2><div class="vmeta">${esc(b.a)} · ${esc(b.g)} · ${esc(b.yl)}</div></div>
       ${b.q?`<div class="vquote">${esc(b.q)}</div>`:""}
       <div class="vintro"><span class="vtag">导读 · 本项目自撰</span><br>${esc(b.i)}</div>
+      ${b.x?`<div class="vbody"><span class="vtag">原文节选</span><br>${esc(b.x)}</div>`:""}
       <div class="vtag">${b.rights}</div>
     </div>${cover}`;
   }else{
@@ -595,6 +612,7 @@ function renderDetail(){
       <h2>${esc(b.t)}</h2><div class="hmeta">${esc(b.a)} · ${esc(b.g)} · ${esc(b.yl)}</div>
       ${b.q?`<div class="hquote">「${esc(b.q)}」</div>`:""}
       <div class="hintro">${esc(b.i)}</div>
+      ${b.x?`<div class="hbody"><b>原文节选</b>　${esc(b.x)}</div>`:""}
       <div class="htag">导读 · 本项目自撰　|　${b.rights}　|　横排左翻（1956 年后）</div>
     </div></div>`;
   }
@@ -622,9 +640,10 @@ function buildGallery(){
   if(!visible.length){wrap.innerHTML="";return;}
   wrap.innerHTML=visible.map((bi)=>{
     const b=BOOKS[bi];
-    const hh=(bi%7===3)?300+(bi*29)%130:120+(bi*47)%150;
+    const tall=(bi%7===3);
+    const hh=tall?470+(bi*29)%90:120+(bi*47)%150;
     return `<div class="gcard" data-i="${bi}" role="button" tabindex="0" aria-label="查看《${esc(b.t)}》">
-      <div class="gart" style="height:${hh}px">${artHTML(b,300,hh)}</div>
+      <div class="gart${tall?" tall":""}" style="height:${hh}px">${artHTML(b,300,hh)}</div>
       <div class="ginfo"><div class="gdot">${esc(b.d.slice(0,1))}</div><div>
         <div class="gtitle">《${esc(b.t)}》</div>
         <div class="gmeta">${esc(b.a)} · ${esc(b.yl)}</div>
