@@ -63,12 +63,13 @@ main{flex:1;min-height:0;position:relative}
   transition:opacity var(--dur2),filter var(--dur2),transform var(--dur) var(--ease);
   transform-style:preserve-3d;cursor:pointer;overflow:hidden}
 .spine::before{content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 5px)}
-.spine .band{position:absolute;left:8%;right:8%;top:9%;height:52%;background:#eee9dc;
-  border:1px solid rgba(0,0,0,.16);display:flex;align-items:center;justify-content:center;
-  box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),
+             repeating-linear-gradient(0deg,rgba(0,0,0,.055) 0 1px,transparent 1px 3px)}
+.spine .band{position:absolute;left:14%;right:14%;top:11%;height:46%;background:#efe7d3;
+  border:1px solid rgba(60,45,30,.35);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 3px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.28)}
 .spine .band span{writing-mode:vertical-rl;text-orientation:upright;color:#26221c;
-  font-size:15px;letter-spacing:3px;line-height:1}
+  font-size:14px;letter-spacing:2px;line-height:1}
 .spine .gold{position:absolute;left:12%;right:12%;height:1px;background:rgba(226,184,120,.75)}
 .spine .gold.t{top:6%}.spine .gold.b{bottom:22%}
 .spine .mark{position:absolute;left:50%;transform:translateX(-50%);bottom:7%;
@@ -79,7 +80,7 @@ main{flex:1;min-height:0;position:relative}
 .spine.ghost::after{content:"";position:absolute;left:24%;right:24%;top:22%;bottom:26%;
   border-left:1px solid rgba(242,236,224,.16);border-right:1px solid rgba(242,236,224,.16)}
 .spine:hover:not(.active):not(.ghost){filter:brightness(1.14)}
-.focus-card{position:absolute;left:50%;top:48%;width:252px;height:352px;
+.focus-card{position:absolute;left:50%;top:48%;width:272px;height:380px;
   transform:translate(-50%,-50%) translateZ(150px);transform-style:preserve-3d;
   border-radius:3px 6px 6px 3px;overflow:hidden;cursor:pointer;
   box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12),
@@ -95,7 +96,7 @@ main{flex:1;min-height:0;position:relative}
 .cover-foot{position:absolute;bottom:5%;left:9%;right:8%;font-size:10px;color:rgba(242,236,224,.85);
   font-family:var(--sans);letter-spacing:1px;display:flex;justify-content:space-between}
 .book-info{text-align:center;padding:6px 20px 2px;min-height:96px}
-.book-info h1{margin:0;font-size:30px;font-weight:400;letter-spacing:7px}
+.book-info h1{margin:0;font-size:40px;font-weight:400;letter-spacing:9px}
 .book-info .py{font-family:var(--sans);font-size:11px;letter-spacing:3px;color:var(--accent);margin-top:4px}
 .book-info .meta{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:1px}
 .book-info .rights{display:inline-block;margin-top:6px;font-family:var(--sans);font-size:10px;
@@ -111,8 +112,17 @@ main{flex:1;min-height:0;position:relative}
   font-size:11px;color:var(--muted);font-family:var(--sans);letter-spacing:.5px}
 .hintbar kbd{font-family:var(--sans);border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:var(--ink)}
 
+.cover-seal{position:absolute;right:8%;bottom:14%;width:30px;height:30px;background:var(--seal);
+  color:#f2ece0;display:grid;place-items:center;font-size:12px;letter-spacing:1px;
+  border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.35);opacity:.92}
+
 /* ---------- S2 detail ---------- */
-#detail{padding:0 36px;overflow:hidden}
+#detail{padding:0 36px;overflow:hidden;position:relative}
+#detailBg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.66}
+#detailBg svg{width:100%;height:100%;display:block}
+#detailBg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(18,24,30,.82),rgba(18,24,30,.42) 45%,rgba(18,24,30,.68))}
+.detail-top,.detail-body,.detail-foot{position:relative;z-index:1}
 .detail-top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;
   border-bottom:1px solid var(--line);font-family:var(--sans);font-size:12px;color:var(--muted)}
 .detail-top .close{padding:5px 12px;border:1px solid var(--line);border-radius:4px;color:var(--ink)}
@@ -130,28 +140,30 @@ main{flex:1;min-height:0;position:relative}
 .detail-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:40px;padding:20px 56px}
 .detail-body.vertical{flex-direction:row}
 .detail-body.horizontal{flex-direction:row}
-.vtext{writing-mode:vertical-rl;text-orientation:upright;height:100%;max-height:100%;
+.vtext{writing-mode:vertical-rl;text-orientation:upright;height:100%;max-height:100%;text-shadow:0 1px 6px rgba(0,0,0,.75);
   flex:1;min-width:0;overflow:hidden}
-.vtext>div{display:block;margin-left:20px}
-.vtext h2{font-size:38px;font-weight:400;letter-spacing:9px;margin:0}
-.vtext .vmeta{font-size:13px;color:var(--accent);letter-spacing:3px;line-height:2.1}
-.vtext .vquote{font-size:16px;color:var(--ink);letter-spacing:4px;line-height:2.1;opacity:.9}
-.vtext .vintro{font-size:13px;color:var(--muted);letter-spacing:2px;line-height:2.2;max-height:100%}
+.vtext>div{display:block;margin-left:26px}
+.vtext h2{font-size:52px;font-weight:400;letter-spacing:9px;margin:0}
+.vtext .vmeta{font-size:15px;color:var(--accent);letter-spacing:3px;line-height:2.1}
+.vtext .vquote{font-size:19px;color:var(--ink);letter-spacing:4px;line-height:2.1;opacity:.9}
+.vtext .vintro{font-size:15px;color:#d8d2c4;letter-spacing:2px;line-height:2.2;max-height:100%}
 .vtext .vtag{font-family:var(--sans);font-size:11px;color:var(--accent);letter-spacing:1px}
-.hgrid{display:grid;grid-template-columns:250px 1fr;gap:44px;max-width:960px;width:100%;align-items:center}
-.hgrid .hcover{height:340px}
-.htext h2{font-size:40px;font-weight:400;letter-spacing:8px;margin:0 0 10px}
+.hgrid{display:grid;grid-template-columns:280px 1fr;gap:52px;max-width:960px;width:100%;align-items:center}
+.hgrid .hcover{height:390px}
+.htext{text-shadow:0 1px 6px rgba(0,0,0,.75)}
+.htext h2{font-size:58px;font-weight:400;letter-spacing:8px;margin:0 0 12px;
+  display:inline-block;padding:4px 20px;background:rgba(16,22,28,.6)}
 .htext .hmeta{font-family:var(--sans);font-size:12px;color:var(--accent);letter-spacing:2px}
-.htext .hquote{font-size:17px;margin:22px 0;color:var(--ink);letter-spacing:2px}
-.htext .hintro{font-size:14px;line-height:2.1;color:var(--muted);max-width:560px}
+.htext .hquote{font-size:21px;margin:22px 0;color:var(--ink);letter-spacing:2px}
+.htext .hintro{font-size:16px;line-height:2.1;color:#d8d2c4;max-width:560px}
 .htext .htag{font-family:var(--sans);font-size:11px;color:var(--accent);margin-top:18px;letter-spacing:1px}
-.dcover{position:relative;width:250px;height:350px;flex:0 0 auto;border-radius:3px;overflow:hidden;
+.dcover{position:relative;width:280px;height:390px;flex:0 0 auto;border-radius:3px;overflow:hidden;
   box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12)}
 .dcover svg{width:100%;height:100%;display:block}
 .detail-foot{display:flex;justify-content:space-between;align-items:flex-end;padding:6px 0 16px;
   font-family:var(--sans);font-size:11px;color:var(--muted);border-top:1px solid var(--line)}
-.big-num{font-family:var(--serif);font-size:76px;line-height:.8;color:transparent;
-  -webkit-text-stroke:1px rgba(242,236,224,.24);letter-spacing:4px}
+.big-num{font-family:var(--serif);font-size:132px;line-height:.8;color:transparent;
+  -webkit-text-stroke:1.5px rgba(242,236,224,.4);letter-spacing:6px}
 .source-note{text-align:right;line-height:1.9}
 .source-note b{color:var(--accent);font-weight:400}
 
@@ -222,11 +234,11 @@ main{flex:1;min-height:0;position:relative}
   .dcover{width:120px;height:170px}
   .hgrid{grid-template-columns:110px 1fr;gap:18px}
   .hgrid .hcover{height:160px}
-  .htext h2{font-size:26px;letter-spacing:4px}
+  .htext h2{font-size:34px;letter-spacing:4px}
   .htext .hintro{font-size:12px;line-height:1.8}
-  .vtext h2{font-size:26px}
+  .vtext h2{font-size:34px}
   .vtext .vintro,.vtext .vquote,.vtext .vmeta{font-size:11px}
-  .big-num{font-size:44px}
+  .big-num{font-size:64px}
   #outro h2{font-size:36px;letter-spacing:10px}
   .roller.l{left:6px}.roller.r{right:6px}
 }
@@ -317,7 +329,7 @@ main{flex:1;min-height:0;position:relative}
 /* 数据层：30 条。r = pd（公有领域原著）/ md（仅书目元数据，不含原文与演绎内容）
    y 仅用于排序与时间轴定位；yl 为展示用年代文字。q 只填可确认的原著原文摘录，其余留空。 */
 const DYN = ["全部","先秦","汉魏六朝","唐宋","明清","现代","当代"];
-const PAL = ["#4a3b2f","#3d4a52","#5b3a34","#3f4a3a","#514233","#393f52","#5a4632","#374b46","#4d3b45","#46503c"];
+const PAL = ["#6b4a3a","#3f5666","#8a5a3b","#4d5c46","#7a3d35","#c2ab7f","#33445c","#57445c","#8c6a4a","#4a6b70","#94503f","#3a3a38"];
 const BGBY = {"先秦":"#262a3c","汉魏六朝":"#22333f","唐宋":"#2c3b4a","明清":"#3a2622","现代":"#2a3430","当代":"#1d3c42"};
 const BOOKS = [
  {t:"诗经",p:"SHI JING",y:-800,yl:"约前11—前6世纪",d:"先秦",a:"佚名（周代采诗）",g:"诗歌总集 · 三百零五篇",q:"关关雎鸠，在河之洲",i:"中国最早的诗歌总集，收录西周初年至春秋中叶的歌谣、雅乐与颂诗，汉代列为儒家经典。风、雅、颂与赋、比、兴并称六义。",w:62,h:330,r:"pd"},
@@ -372,48 +384,84 @@ const app=$("app");
 /* 确定性程序化原创示意封面：非公版名画，仅用于首版视觉占位 */
 let artSeq=0;
 function art(b,w,h){
-  const uid="ag"+(++artSeq);
+  const uid="ag"+(++artSeq), pid="pt"+uid;
   const s=(n)=>((b.id*37+n*13)%97)/97;
-  let parts="";
-  const base=b.c, light="#e6dcc4";
-  parts+=`<rect width="${w}" height="${h}" fill="${base}"/>`;
-  parts+=`<rect width="${w}" height="${h}" fill="url(#${uid})" opacity=".55"/>`;
-  const mode=b.id%4;
-  if(mode===0){
-    for(let k=0;k<4;k++){
-      const y=h*(.45+k*.13), amp=h*(.08+s(k)*.12);
-      parts+=`<path d="M0 ${y} Q ${w*.3} ${y-amp} ${w*.55} ${y+amp*.3} T ${w} ${y-amp*.5} L${w} ${h} L0 ${h} Z" fill="rgba(0,0,0,${.10+k*.07})"/>`;
-    }
-    parts+=`<circle cx="${w*(.66+s(9)*.16)}" cy="${h*(.2+s(5)*.12)}" r="${w*.085}" fill="rgba(238,226,196,.5)"/>`;
-  }else if(mode===1){
-    for(let k=0;k<26;k++){
-      const x=w*s(k+20)-w*.1, y=h*s(k+31)*.9, len=h*(.12+s(k+41)*.16);
-      parts+=`<line x1="${x}" y1="${y}" x2="${x+len*.34}" y2="${y+len}" stroke="rgba(238,226,196,${.05+s(k+51)*.13})" stroke-width="1"/>`;
-    }
-    parts+=`<circle cx="${w*.72}" cy="${h*.24}" r="${w*.075}" fill="rgba(238,226,196,.34)"/>`;
-  }else if(mode===2){
-    parts+=`<path d="M${w*.08} ${h} Q ${w*.2} ${h*.62} ${w*.34} ${h*.5} T ${w*.62} ${h*.22}" fill="none" stroke="rgba(24,20,16,.5)" stroke-width="${w*.012}"/>`;
-    parts+=`<path d="M${w*.34} ${h*.5} Q ${w*.5} ${h*.44} ${w*.7} ${h*.34}" fill="none" stroke="rgba(24,20,16,.42)" stroke-width="${w*.009}"/>`;
-    for(let k=0;k<11;k++){
-      const x=w*(.2+s(k+60)*.62), y=h*(.22+s(k+70)*.4);
-      parts+=`<circle cx="${x}" cy="${y}" r="${w*(.008+s(k+80)*.012)}" fill="rgba(240,214,190,${.35+s(k+90)*.4})"/>`;
-    }
-  }else{
-    for(let k=0;k<7;k++){
-      const y=h*(.3+k*.09);
-      parts+=`<path d="M0 ${y} Q ${w*.25} ${y-h*.045} ${w*.5} ${y} T ${w} ${y-h*.02}" fill="none" stroke="rgba(238,226,196,${.05+k*.018})" stroke-width="${1+k*.3}"/>`;
-    }
-    parts+=`<circle cx="${w*.3}" cy="${h*.2}" r="${w*.07}" fill="rgba(238,226,196,.4)"/>`;
+  const v=b.id%5;
+  const ink="#33322c", ink2="#6c6858", ochre="#8a6a42", blue="#4e6a70", red="#a8322a";
+  let p=`<rect width="${w}" height="${h}" fill="#e9dfc7"/>`;
+  p+=`<rect width="${w}" height="${h}" fill="url(#${uid})"/>`;
+  for(let k=0;k<3;k++){
+    const y=h*(.55+k*.09), a=h*(.05+s(k+2)*.07);
+    p+=`<path d="M0 ${y} Q ${w*.22} ${y-a} ${w*.45} ${y+a*.2} T ${w} ${y-a*.6} L${w} ${h} L0 ${h} Z" fill="${ink2}" opacity="${.05+k*.025}"/>`;
+  }
+  p+=`<ellipse cx="${w*.28}" cy="${h*.3}" rx="${w*.3}" ry="${h*.18}" fill="${ochre}" opacity=".05"/>`;
+  p+=`<ellipse cx="${w*.76}" cy="${h*.68}" rx="${w*.34}" ry="${h*.2}" fill="${blue}" opacity=".055"/>`;
+  for(let k=0;k<60;k++){
+    const x=w*s(k+120), y=h*s(k+220), r=w*(.0015+s(k+320)*.0035);
+    p+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${ink}" opacity="${.05+s(k+420)*.13}"/>`;
+  }
+  for(let k=0;k<7;k++){
+    const x=w*(.1+s(k+520)*.8), y=h*(.12+s(k+620)*.35), q=w*.012;
+    p+=`<path d="M${x} ${y} q ${q} ${-q*.7} ${q*2} 0 M${x+q*2} ${y} q ${q} ${-q*.7} ${q*2} 0" fill="none" stroke="${ink}" stroke-width="1" opacity=".35"/>`;
   }
   for(let k=0;k<9;k++){
-    const x=w*s(k+20), y=h*(.18+s(k+31)*.66), len=w*(.05+s(k+41)*.16);
-    parts+=`<line x1="${x}" y1="${y}" x2="${x+len}" y2="${y+(s(k+51)-.5)*8}" stroke="rgba(238,226,196,${.04+s(k+61)*.09})" stroke-width="1"/>`;
+    const x=w*(.06+k*.11), y=h*(.88+s(k+720)*.06), ln=h*(.03+s(k+820)*.05);
+    p+=`<line x1="${x}" y1="${y}" x2="${x+w*.004}" y2="${y-ln}" stroke="${ink2}" stroke-width="1" opacity=".22"/>`;
   }
-  parts+=`<rect x="0" y="0" width="${w}" height="${h}" fill="none" stroke="rgba(255,255,255,.14)"/>`;
-  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light}" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient></defs>${parts}</svg>`;
+  if(v===0){
+    p+=`<path d="M${w*.12} ${h*.8} L${w*.3} ${h*.3} L${w*.42} ${h*.62} L${w*.55} ${h*.38} L${w*.74} ${h*.8} Z" fill="${ink}" opacity=".2"/>`;
+    p+=`<path d="M${w*.3} ${h*.3} L${w*.42} ${h*.62} L${w*.55} ${h*.38}" fill="none" stroke="${ink}" stroke-width="1.2" opacity=".45"/>`;
+    const tx=w*.78, ty=h*.6;
+    p+=`<path d="M${tx} ${h*.9} L${tx} ${ty}" stroke="${ink}" stroke-width="${w*.012}" opacity=".65"/>`;
+    for(let k=0;k<5;k++){p+=`<path d="M${tx} ${ty+k*h*.05} q ${w*.06} ${-h*.02} ${w*.11} ${-h*.005}" fill="none" stroke="${ink}" stroke-width="1.4" opacity=".5"/>`;}
+    for(let k=0;k<5;k++){const yy=h*(.85+k*.025);p+=`<path d="M0 ${yy} Q ${w*.3} ${yy-h*.012} ${w*.6} ${yy} T ${w} ${yy-h*.008}" fill="none" stroke="${blue}" stroke-width="1" opacity=".22"/>`;}
+  }else if(v===1){
+    p+=`<path d="M0 ${h*.92} C ${w*.2} ${h*.7} ${w*.3} ${h*.5} ${w*.5} ${h*.38} S ${w*.8} ${h*.24} ${w} ${h*.16}" fill="none" stroke="${ink}" stroke-width="${w*.022}" opacity=".72"/>`;
+    p+=`<path d="M${w*.5} ${h*.38} Q ${w*.66} ${h*.42} ${w*.78} ${h*.3}" fill="none" stroke="${ink}" stroke-width="${w*.013}" opacity=".6"/>`;
+    for(let k=0;k<24;k++){
+      const t=(k+1)/25, x=w*(.1+t*.84), y=h*(.8-t*.6)+Math.sin(k*2.1)*h*.03, r=w*(.006+s(k+40)*.009);
+      p+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${k%4===0?red:"#f6f0e2"}" opacity="${.55+s(k+50)*.4}" stroke="${ochre}" stroke-width=".6"/>`;
+    }
+  }else if(v===2){
+    p+=`<path d="M${w*.05} ${h*.9} Q ${w*.35} ${h*.62} ${w*.62} ${h*.4} T ${w*.95} ${h*.18}" fill="none" stroke="${ink}" stroke-width="${w*.014}" opacity=".65"/>`;
+    for(let k=0;k<10;k++){
+      const x=w*(.16+s(k+60)*.7), y=h*(.26+s(k+70)*.52);
+      p+=`<ellipse cx="${x}" cy="${y}" rx="${w*.045}" ry="${w*.018}" transform="rotate(${s(k+80)*80-40} ${x} ${y})" fill="${blue}" opacity=".38"/>`;
+    }
+    for(let k=0;k<6;k++){
+      const x=w*(.2+s(k+90)*.7), y=h*(.24+s(k+100)*.52);
+      p+=`<circle cx="${x}" cy="${y}" r="${w*.024}" fill="#f3e6d4" opacity=".88" stroke="${ochre}" stroke-width=".8"/>`;
+      p+=`<circle cx="${x}" cy="${y}" r="${w*.008}" fill="${red}" opacity=".7"/>`;
+    }
+    p+=`<path d="M${w*.68} ${h*.62} q ${w*.06} ${-h*.04} ${w*.12} 0 q ${-w*.05} ${h*.02} ${-w*.12} 0 Z" fill="${ink}" opacity=".6"/>`;
+  }else if(v===3){
+    p+=`<path d="M${w*.06} ${h*.9} L${w*.2} ${h*.6} L${w*.38} ${h*.72} L${w*.5} ${h*.88} Z" fill="${ink2}" opacity=".28"/>`;
+    for(let k=0;k<4;k++){
+      const x=w*(.55+k*.1);
+      p+=`<path d="M${x} ${h} L${x-w*.01} ${h*.12}" stroke="${ink}" stroke-width="${w*.009}" opacity=".55"/>`;
+      for(let j=0;j<5;j++){
+        const yy=h*(.2+j*.13);
+        p+=`<ellipse cx="${x+w*.05}" cy="${yy}" rx="${w*.055}" ry="${w*.009}" transform="rotate(${-25+j*8} ${x+w*.05} ${yy})" fill="${ink}" opacity=".38"/>`;
+      }
+    }
+  }else{
+    for(let k=0;k<30;k++){
+      const x=w*s(k+20)-w*.15, y=h*s(k+31), len=h*(.09+s(k+41)*.12);
+      p+=`<line x1="${x}" y1="${y}" x2="${x+len*.28}" y2="${y+len}" stroke="${ink2}" stroke-width=".8" opacity="${.12+s(k+51)*.16}"/>`;
+    }
+    p+=`<path d="M0 ${h*.7} Q ${w*.3} ${h*.66} ${w*.62} ${h*.72} T ${w} ${h*.68} L${w} ${h} L0 ${h} Z" fill="${blue}" opacity=".14"/>`;
+    p+=`<path d="M${w*.38} ${h*.76} q ${w*.12} ${h*.03} ${w*.24} 0 l ${-w*.04} ${h*.035} l ${-w*.16} 0 Z" fill="${ink}" opacity=".55"/>`;
+    p+=`<line x1="${w*.5}" y1="${h*.76}" x2="${w*.5}" y2="${h*.58}" stroke="${ink}" stroke-width="1.2" opacity=".55"/>`;
+  }
+  p+=`<rect x="${w*.87}" y="${h*.07}" width="${w*.01}" height="${h*.15}" fill="${ink}" opacity=".3"/>`;
+  p+=`<rect x="${w*.83}" y="${h*.26}" width="${w*.075}" height="${h*.036}" fill="${red}" opacity=".88"/>`;
+  p+=`<path d="M${w*.845} ${h*.275} h ${w*.045} M${w*.867} ${h*.267} v ${h*.022}" stroke="#f2ece0" stroke-width="1" opacity=".85"/>`;
+  p+=`<rect x="2" y="2" width="${w-4}" height="${h-4}" fill="none" stroke="rgba(70,58,40,.35)" stroke-width="1.5"/>`;
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0" stop-opacity=".4"/><stop offset="1" stop-color="#8a7250" stop-opacity=".28"/></linearGradient><pattern id="${pid}" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0h7" stroke="rgba(90,75,50,.05)" stroke-width="1"/></pattern></defs>${p}<rect width="${w}" height="${h}" fill="url(#${pid})"/></svg>`;
 }
+
 function coverHTML(b,extraCls){
-  return `<div class="${extraCls||"dcover"}">${art(b,300,420)}<div class="cover-label">${esc(b.t)}</div><div class="cover-foot"><span>${esc(b.a.split(" · ").pop())}</span><span>书脊文库 ${han(b.id)}</span></div></div>`;
+  return `<div class="${extraCls||"dcover"}">${art(b,300,420)}<div class="cover-label">${esc(b.t)}</div><div class="cover-seal">藏</div><div class="cover-foot"><span>${esc(b.a.split(" · ").pop())}</span><span>书脊文库 ${han(b.id)}</span></div></div>`;
 }
 
 /* ---------- state ---------- */
@@ -482,7 +530,7 @@ function setActive(i,animate=true){
   $("tlRange").value=Math.max(-1100,Math.min(2100,b.y));
   [...document.querySelectorAll(".spine")].forEach(el=>el.classList.toggle("active",Number(el.dataset.i)===i));
   const fc=$("focusCard");
-  fc.innerHTML=art(b,300,420)+`<div class="cover-label">${esc(b.t)}</div><div class="cover-foot"><span>${esc(b.a.split(" · ").pop())}</span><span>${han(b.id)}</span></div>`;
+  fc.innerHTML=art(b,300,420)+`<div class="cover-label">${esc(b.t)}</div><div class="cover-seal">藏</div><div class="cover-foot"><span>${esc(b.a.split(" · ").pop())}</span><span>${han(b.id)}</span></div>`;
   fc.setAttribute("aria-label",`展卷《${b.t}》`);
   $("bookInfo").innerHTML=`<h1>${esc(b.t)}</h1><div class="py">${esc(b.p)} · ${esc(b.yl)}</div><div class="meta">${esc(b.a)} · ${esc(b.g)}</div><div class="rights ${b.r==="md"?"md":""}">${b.rights}</div>`;
   positionRow();
@@ -511,6 +559,9 @@ function dissolve(cb){
 /* ---------- detail ---------- */
 function renderDetail(){
   const b=BOOKS[active],body=$("detailBody");
+  let bg=$("detailBg");
+  if(!bg){bg=document.createElement("div");bg.id="detailBg";$("detail").insertBefore(bg,$("detail").firstChild);}
+  bg.innerHTML=art(b,1440,900);
   setTheme(b);
   $("dNum").textContent=`${String(b.id).padStart(2,"0")} / ${BOOKS.length}`;
   $("bigNum").textContent=han(b.id);
@@ -557,7 +608,7 @@ function buildGallery(){
   if(!visible.length){wrap.innerHTML="";return;}
   wrap.innerHTML=visible.map((bi)=>{
     const b=BOOKS[bi];
-    const hh=120+(bi*47)%150;
+    const hh=(bi%7===3)?300+(bi*29)%130:120+(bi*47)%150;
     return `<div class="gcard" data-i="${bi}" role="button" tabindex="0" aria-label="查看《${esc(b.t)}》">
       <div class="gart" style="height:${hh}px">${art(b,300,hh)}</div>
       <div class="ginfo"><div class="gdot">${esc(b.d.slice(0,1))}</div><div>
