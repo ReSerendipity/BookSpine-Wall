@@ -59,17 +59,21 @@ main{flex:1;min-height:0;position:relative}
   transform-style:preserve-3d;will-change:transform;transition:transform var(--dur) var(--ease)}
 .spine{position:relative;flex:0 0 auto;border-radius:3px 8px 8px 3px;border-left:1px solid rgba(255,255,255,.16);
   box-shadow:inset -7px 0 12px rgba(0,0,0,.34),inset 2px 0 3px rgba(255,255,255,.12),
+             inset 0 2px 2px rgba(255,238,205,.10),inset 0 -3px 4px rgba(0,0,0,.28),
              3px 5px 12px rgba(0,0,0,.36);
   transition:opacity var(--dur2),filter var(--dur2),transform var(--dur) var(--ease);
   transform-style:preserve-3d;cursor:pointer;overflow:hidden}
 .spine::before{content:"";position:absolute;inset:0;
-  background:radial-gradient(120% 60% at 0% 100%,rgba(0,0,0,.3),transparent 55%),
+  background:radial-gradient(120% 60% at 0% 100%,rgba(0,0,0,.32),transparent 55%),
              radial-gradient(90% 40% at 100% 0%,rgba(255,255,255,.1),transparent 60%),
-             repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),
-             repeating-linear-gradient(0deg,rgba(0,0,0,.055) 0 1px,transparent 1px 3px)}
+             radial-gradient(38% 22% at 12% 6%,rgba(0,0,0,.20),transparent 72%),
+             radial-gradient(30% 18% at 88% 94%,rgba(255,255,255,.07),transparent 70%),
+             repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),
+             repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 2px)}
 .spine .band{position:absolute;left:22%;right:22%;top:13%;height:40%;background:#efe7d3;
   border:1px solid rgba(60,45,30,.35);display:flex;align-items:center;justify-content:center;
-  box-shadow:0 1px 3px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.28)}
+  box-shadow:0 1px 3px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.28),
+             inset 0 0 6px rgba(120,90,50,.20)}
 .spine .band span{writing-mode:vertical-rl;text-orientation:upright;color:#26221c;
   font-size:14px;letter-spacing:2px;line-height:1}
 .spine .gold{position:absolute;left:12%;right:12%;height:1px;background:rgba(226,184,120,.75)}
@@ -90,7 +94,7 @@ main{flex:1;min-height:0;position:relative}
   border-radius:3px 6px 6px 3px;overflow:hidden;cursor:pointer;
   box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12),
              inset 7px 0 14px rgba(0,0,0,.35);
-  transition:opacity var(--dur2) var(--ease),transform var(--dur) var(--ease)}
+  transition:opacity var(--dur2) var(--ease),transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
 .focus-card::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 18%,transparent 88%,rgba(255,255,255,.06))}
 .focus-card svg,.focus-card .art-img{width:100%;height:100%;display:block}
@@ -213,10 +217,10 @@ main{flex:1;min-height:0;position:relative}
 
 /* ---------- effects ---------- */
 #dissolve{position:fixed;inset:0;z-index:20;display:none;pointer-events:none;
-  grid-template-columns:repeat(24,1fr);grid-template-rows:repeat(16,1fr)}
+  grid-template-columns:repeat(32,1fr);grid-template-rows:repeat(20,1fr)}
 #dissolve.on{display:grid}
-#dissolve i{background:var(--bg2);opacity:0;animation:mosaic 560ms var(--ease) forwards}
-@keyframes mosaic{0%{opacity:0;transform:scale(.6)}45%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+#dissolve i{background:var(--bg2);opacity:0;animation:mosaic 520ms var(--ease) forwards}
+@keyframes mosaic{0%{opacity:0;transform:scale(.5)}40%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 #cursor{position:fixed;left:0;top:0;width:12px;height:12px;border:1px solid var(--accent);
   border-radius:1px;pointer-events:none;z-index:30;transform:translate(-50%,-50%);
   transition:width .15s,height .15s,background-color .15s;opacity:0}
@@ -562,7 +566,14 @@ function setActive(i,animate=true){
   const fc=$("focusCard");
   fc.innerHTML=artHTML(b,300,420)+`<div class="cover-label">${esc(b.t)}</div><div class="cover-seal">藏</div><div class="cover-foot"><span>${esc(b.a.split(" · ").pop())}</span><span>${han(b.id)}</span></div>`;
   fc.setAttribute("aria-label",`展卷《${b.t}》`);
-  if(!reduce){fc.style.transform="translate(-50%,-50%) translateZ(150px) rotateY(-9deg)";requestAnimationFrame(()=>{fc.style.transform="translate(-50%,-50%) translateZ(150px) rotateY(0)";});}
+  if(!reduce){
+    fc.style.transform="translate(-50%,-50%) translateZ(60px) rotateY(-38deg) scale(.88)";
+    fc.style.boxShadow="0 8px 22px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08),inset 7px 0 14px rgba(0,0,0,.35)";
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      fc.style.transform="translate(-50%,-50%) translateZ(150px) rotateY(0) scale(1)";
+      fc.style.boxShadow="0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12),inset 7px 0 14px rgba(0,0,0,.35)";
+    }));
+  }
   $("bookInfo").innerHTML=`<h1>${esc(b.t)}</h1><div class="py">${esc(b.p)} · ${esc(b.yl)}</div><div class="meta">${esc(b.a)} · ${esc(b.g)}</div><div class="rights ${b.r==="md"?"md":""}">${b.rights}</div>`;
   positionRow();
   if(animate){setBusy(true);setTimeout(()=>setBusy(false),reduce?0:680);}else updateArrows();
@@ -579,7 +590,7 @@ function dissolve(cb){
   setBusy(true);
   const layer=$("dissolve");
   let html="";
-  for(let i=0;i<384;i++){html+=`<i style="animation-delay:${(i%24)*6+Math.floor(i/24)*8}ms"></i>`;}
+  for(let i=0;i<640;i++){html+=`<i style="animation-delay:${(i%32)*4+Math.floor(i/32)*5}ms"></i>`;}
   layer.innerHTML=html;layer.classList.add("on");
   setTimeout(()=>{
     cb();
