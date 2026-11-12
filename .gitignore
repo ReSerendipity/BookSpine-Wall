@@ -5,7 +5,9 @@ AGENTS.md    # §7 家族（无斜线，匹配任意深度）
 # 本地专用文档（治理约定：AGENTS.md 家族仅本地保留，不上传）
 AGENTS.md
 AGENTS.*.md
-docs/agents/
+docs/agents/*
+!docs/agents/GOTCHAS.md
+!docs/agents/REVISION_LOG.md
 docs/README.internal.md
 LOCAL_RULES.md
 FIX_LOG.md
