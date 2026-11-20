@@ -94,7 +94,7 @@ main{flex:1;min-height:0;position:relative}
   border-left:1px solid rgba(242,236,224,.16);border-right:1px solid rgba(242,236,224,.16)}
 .spine:hover:not(.active):not(.ghost){filter:brightness(1.14)}
 .focus-card{position:absolute;left:50%;top:48%;width:272px;height:380px;
-  transform:translate(-50%,-50%) translateZ(150px);transform-style:preserve-3d;
+  transform:translate(-50%,-50%) translateZ(150px);transform-style:preserve-3d;transform-origin:50% 100%;
   border-radius:3px 6px 6px 3px;overflow:hidden;cursor:pointer;
   box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12),
              inset 7px 0 14px rgba(0,0,0,.35);
@@ -538,6 +538,12 @@ function coverHTML(b,extraCls){
 
 /* ---------- state ---------- */
 let state="shelf", busy=false, active=0, visible=[], filter="全部", returnView="shelf";
+let poseTimer=0;
+/* 焦点卡阴影：lift 段压低、rest 段抬升，与两段式姿态配套 */
+const CARD_SHADOW={
+  lift:"0 10px 24px rgba(0,0,0,.46),0 0 0 1px rgba(255,255,255,.08),inset 7px 0 14px rgba(0,0,0,.35)",
+  rest:"0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12),inset 7px 0 14px rgba(0,0,0,.35)"
+};
 function list(){return filter==="全部"?BOOKS.map((_,i)=>i):BOOKS.map((b,i)=>b.d===filter?i:-1).filter(i=>i>=0);}
 function idxOf(i){return visible.indexOf(i);}
 function setTheme(b){document.documentElement.style.setProperty("--bg",b.bg);$("tlLabel").textContent=b.yl;}
@@ -606,13 +612,23 @@ function setActive(i,animate=true){
   const fc=$("focusCard");
   fc.innerHTML=artHTML(b,300,420)+`<div class="cover-label">${esc(b.t)}</div><div class="cover-seal">藏</div><div class="cover-foot"><span>${esc(b.a.split(" · ").pop())}</span><span>${han(b.id)}</span></div>`;
   fc.setAttribute("aria-label",`展卷《${b.t}》`);
-  if(!reduce){
-    fc.style.transform="translate(-50%,-50%) translateZ(60px) rotateY(-38deg) scale(.88)";
-    fc.style.boxShadow="0 8px 22px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08),inset 7px 0 14px rgba(0,0,0,.35)";
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      fc.style.transform="translate(-50%,-50%) translateZ(150px) rotateY(0) scale(1)";
-      fc.style.boxShadow="0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12),inset 7px 0 14px rgba(0,0,0,.35)";
-    }));
+  if(reduce){
+    clearTimeout(poseTimer);
+    fc.style.transition="none";
+    fc.style.transform="translate(-50%,-50%) translateZ(150px)";
+    fc.style.boxShadow=CARD_SHADOW.rest;
+  }else{
+    /* 两段式"从架上抽出"（对应 koplugin 的 PITCH 20° / YAW 30° / LIFT 16%）：
+       第 1 段在槽位前倾抬起，第 2 段绕脚点转正并前移到观者面前。 */
+    clearTimeout(poseTimer);
+    fc.style.transition="transform 140ms cubic-bezier(.2,.7,.3,1),box-shadow 140ms ease";
+    fc.style.transform="translate(-50%,-50%) translateY(4%) translateZ(40px) rotateX(-20deg) rotateY(24deg) scale(.86)";
+    fc.style.boxShadow=CARD_SHADOW.lift;
+    poseTimer=setTimeout(()=>{
+      fc.style.transition="transform 300ms cubic-bezier(.22,.9,.28,1),box-shadow 300ms ease";
+      fc.style.transform="translate(-50%,-50%) translateZ(150px) rotateX(0) rotateY(0) scale(1)";
+      fc.style.boxShadow=CARD_SHADOW.rest;
+    },140);
   }
   $("bookInfo").innerHTML=`<h1>${esc(b.t)}</h1><div class="py">${esc(b.p)} · ${esc(b.yl)}</div><div class="meta">${esc(b.a)} · ${esc(b.g)}</div><div class="rights ${b.r==="md"?"md":""}">${b.rights}</div>`;
   positionRow();
