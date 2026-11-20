@@ -601,6 +601,29 @@ function positionRow(){
   row.style.transform=`translateX(${(stage.clientWidth/2-center).toFixed(1)}px)`;
 }
 
+/* 动画结束以"姿态收敛"为准：监听焦点卡的 transform transitionend，
+   同时保留 600 ms 兜底（reduced-motion 或事件缺失时不至于把 busy 卡死）。
+   140 ms 那次短过渡也会派发事件，按时间戳忽略，避免提前解锁。 */
+let settleGuard=0;
+function lockUntilSettled(el){
+  setBusy(true);
+  const t0=performance.now();
+  let done=false;
+  const finish=()=>{
+    if(done)return;done=true;
+    clearTimeout(settleGuard);
+    el.removeEventListener("transitionend",onEnd);
+    setBusy(false);
+  };
+  const onEnd=(e)=>{
+    if(e.target!==el||e.propertyName!=="transform")return;
+    if(performance.now()-t0<130)return;      /* 第一段（140 ms）的收尾，不算到位 */
+    finish();
+  };
+  el.addEventListener("transitionend",onEnd);
+  settleGuard=setTimeout(finish,reduce?0:600);
+}
+
 function setActive(i,animate=true){
   if(busy&&animate)return;
   const pos=idxOf(i);if(pos<0)return;
@@ -632,7 +655,7 @@ function setActive(i,animate=true){
   }
   $("bookInfo").innerHTML=`<h1>${esc(b.t)}</h1><div class="py">${esc(b.p)} · ${esc(b.yl)}</div><div class="meta">${esc(b.a)} · ${esc(b.g)}</div><div class="rights ${b.r==="md"?"md":""}">${b.rights}</div>`;
   positionRow();
-  if(animate){setBusy(true);setTimeout(()=>setBusy(false),reduce?0:680);}else updateArrows();
+  if(animate){lockUntilSettled(fc);}else updateArrows();
 }
 function step(delta){
   const pos=idxOf(active)+delta;
@@ -648,10 +671,19 @@ function dissolve(cb){
   let html="";
   for(let i=0;i<640;i++){html+=`<i style="animation-delay:${(i%32)*4+Math.floor(i/32)*5}ms"></i>`;}
   layer.innerHTML=html;layer.classList.add("on");
-  setTimeout(()=>{
-    cb();
-    setTimeout(()=>{layer.classList.remove("on");layer.innerHTML="";setBusy(false);},520);
-  },300);
+  /* 640 块瓦片的 mosaic 动画最长 739 ms（219 ms 延迟 + 520 ms 时长），
+     以最后一块的 animationend 判定结束，避免用 520 ms 硬等。 */
+  let left=640,done=false;
+  const finish=()=>{
+    if(done)return;done=true;
+    clearTimeout(dissolveGuard);
+    layer.removeEventListener("animationend",onEnd);
+    layer.classList.remove("on");layer.innerHTML="";setBusy(false);
+  };
+  const onEnd=()=>{if(--left<=0)finish();};
+  layer.addEventListener("animationend",onEnd);
+  const dissolveGuard=setTimeout(finish,900);
+  setTimeout(()=>{cb();},300);
 }
 
 /* ---------- detail ---------- */
