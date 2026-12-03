@@ -72,7 +72,7 @@ bash .githooks/pre-push origin HEAD
 git diff --check
 ```
 
-`tests/smoke.mjs` 只使用 Node 内置模块，检查脚本语法、30 条书目与 30 张封面映射、零网络边界、CSP、动画常量、busy 事件计数/兜底、时间轴钳制和键盘状态守卫。**入库状态（2026-11-29 核对）：`tests/` 尚未纳入版本控制（`git ls-files tests` 为空、状态为 `??`），新克隆默认没有该脚本**；要保留这条自测命令，需 owner 决定是否提交 `tests/`，否则请视为本机专用。浏览器实跑仍需覆盖三视口、键盘闭环、触摸滑动、筛选后详情和 reduced-motion；`pre-push` 检查的是 Git 提交树，不替代未提交工作树的 `git diff --check` 与冒烟测试。
+`tests/smoke.mjs` 只使用 Node 内置模块，检查脚本语法、30 条书目与 30 张封面映射、零网络边界、CSP、动画常量、busy 事件计数/兜底、时间轴钳制和键盘状态守卫。**入库状态（2026-12-01 核对）：`tests/` 已纳入版本控制（`git ls-files tests` 返回 `tests/smoke.mjs`，commit `23d6631`），新克隆可直接跑**。浏览器实跑仍需覆盖三视口、键盘闭环、触摸滑动、筛选后详情和 reduced-motion；`pre-push` 检查的是 Git 提交树，不替代未提交工作树的 `git diff --check` 与冒烟测试。
 
 ## 书目维护
 
