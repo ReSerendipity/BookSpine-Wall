@@ -8,7 +8,7 @@
 | 默认分支 | `main` |
 | 当前阶段 | **已交付并持续维护**：首版端到端验收基线为 2026-11-07；其后完成 2026-11-13 配图重配、2026-11-28/29 文档时效审查 |
 | 交付物 | 根目录 `index.html`，单文件约 3.43 MB（含 **20 幅 CC0 公版画 + 10 幅原创排版封面** base64 内联），CSS/JS/图片全部内联，**零网络请求**；演示成片 `media/bookspine-demo.mp4`（1920×1080 / 24fps / 38s） |
-| 许可 | MIT（覆盖代码与 10 幅原创排版封面，见 `LICENSE`）；20 幅公版图像另按 CC0 / 公有领域注明，逐张见 `CREDITS.md` |
+| 许可 | MIT（覆盖代码与 10 幅原创排版封面，见 `LICENSE`）；20 幅公版图像另按 CC0 / 公有领域注明，逐张见 [`docs/CREDITS.md`](docs/CREDITS.md) |
 
 ## 快速开始
 
@@ -89,10 +89,10 @@ git diff --check
 
 维护步骤：
 
-1. 先读 `docs/06`、`docs/08`、`docs/09` 和 `CREDITS.md`；换书或换图必须重走配对与许可审定。
+1. 先读 `docs/06`、`docs/08`、`docs/09` 和 [`docs/CREDITS.md`](docs/CREDITS.md)；换书或换图必须重走配对与许可审定。
 2. 改 `BOOKS` 后按年代重排核对 `id`；插书、删书或改年代都会重排 `COVER_MAP`，不能只追加数组。
 3. 封面只接受本项目生成的 `data:image/jpeg;base64`，目标 600×840、单张 <300 KB、30 张不重复；禁止外链字体、图片、脚本或 `fetch`。
-4. 同步更新 `CREDITS.md`、`docs/06`、`docs/08`、`docs/09`、`README.md` 与 `docs/INDEX.md` 的数量、顺序、体积和许可说明。
+4. 同步更新 `docs/CREDITS.md`、`docs/06`、`docs/08`、`docs/09`、`README.md` 与 `docs/INDEX.md` 的数量、顺序、体积和许可说明。
 5. 跑 `node --test tests/smoke.mjs`，再在浏览器检查筛选、详情翻页、尾页缩略图与返回书架；最后跑 `git diff --check`。
 
 ## 验收摘要
