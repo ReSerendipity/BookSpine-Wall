@@ -32,12 +32,12 @@ function extractArray(name) {
   throw new Error(`unterminated array: ${name}`);
 }
 
-function extractConstant(name) {
+function extractConstant(name, context = {}) {
   const marker = `const ${name} = `;
   const start = script.indexOf(marker) + marker.length;
   assert.ok(start >= marker.length, `${name} must exist`);
   const end = script.indexOf(";", start);
-  return vm.runInNewContext(`(${script.slice(start, end)})`);
+  return vm.runInNewContext(`(${script.slice(start, end)})`, context);
 }
 
 function extractFunction(name) {
@@ -50,6 +50,10 @@ const books = extractArray("BOOKS");
 const covers = extractArray("COVERS");
 const coverMap = extractArray("COVER_MAP");
 const dynasties = extractArray("DYN");
+const palette = extractConstant("PAL");
+const bgByDynasty = extractConstant("BGBY");
+const configDefaults = extractConstant("CONFIG_DEFAULTS", { PAL: palette, BGBY: bgByDynasty });
+const stringDefaults = extractConstant("STRING_DEFAULTS");
 
 test("inline script parses", () => {
   assert.doesNotThrow(() => new Function(script));
@@ -100,6 +104,7 @@ test("cover renderer rejects remote sources and escapes metadata", () => {
   const context = {
     art: () => "fallback",
     esc: (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"),
+    STR: stringDefaults,
   };
   vm.runInNewContext(extractFunction("artHTML"), context);
   assert.equal(context.artHTML({ cover: { w: "https://example.invalid/cover.jpg", l: "CC0", t: "remote" } }), "fallback");
@@ -183,19 +188,20 @@ test("busy has a bounded fallback when transition events are missing", () => {
   assert.equal(harness.busy, false);
 });
 
-test("timeline helper clamps to the visible range", () => {
+test("timeline helper clamps to the configured visible range", () => {
   const range = { value: 0 };
   const context = {
     BOOKS: [{ y: 9999 }],
     active: 0,
+    CONFIG: configDefaults,
     $: () => range,
   };
   vm.runInNewContext(extractFunction("syncTimeline"), context);
   context.syncTimeline();
-  assert.equal(range.value, 2100);
+  assert.equal(range.value, configDefaults.timeline.max);
   context.BOOKS[0].y = -9999;
   context.syncTimeline();
-  assert.equal(range.value, -1100);
+  assert.equal(range.value, configDefaults.timeline.min);
 });
 
 test("keyboard and filtered-detail wiring stays guarded", () => {
@@ -206,6 +212,137 @@ test("keyboard and filtered-detail wiring stays guarded", () => {
   assert.match(script, /btn\.disabled=detail;/);
   assert.match(script, /\$\("dPrev"\)\.disabled=busy/);
   assert.match(script, /function stepDetail\(delta\)\{\s*if\(busy\)return;/);
-  assert.match(script, /visible\.filter\(\(_,i\)=>i%3===0\)/);
+  assert.match(script, /visible\.filter\(\(_,i\)=>i%CONFIG\.thumbs\.stride===0\)/);
   assert.match(script, /e\.key==="Enter"\|\|e\.key===" "/);
+});
+
+test("config defaults pin the tunable contract", () => {
+  assert.deepEqual({ ...configDefaults.timeline }, { min: -1100, max: 2100, step: 1 });
+  assert.deepEqual({ ...configDefaults.layout }, { pivotYear: 1956, fallbackBg: "#22333f" });
+  assert.equal(configDefaults.initialBook, 6);
+  assert.equal(configDefaults.theme.palette.length, 12);
+  assert.ok(configDefaults.theme.bgByDynasty["先秦"]);
+  assert.equal(configDefaults.shelf.ghosts, 18);
+  assert.equal(configDefaults.shelf.focusZ, 150);
+  assert.deepEqual({ ...configDefaults.card }, { w: 300, h: 420 });
+  assert.equal(configDefaults.thumbs.stride, 3);
+  assert.equal(configDefaults.motionExt.rowDur, 680);
+  assert.equal(configDefaults.motionExt.cardFx, 420);
+  assert.ok(configDefaults.motionExt.rowDur < extractConstant("MOTION").settleGuard, "rowDur must stay under the settleGuard fallback");
+  assert.deepEqual({ ...configDefaults.keys }, { open: "Enter", close: "Escape", prev: "ArrowLeft", next: "ArrowRight" });
+  assert.equal(configDefaults.params, true);
+  assert.equal(configDefaults.api, true);
+});
+
+test("config layer deep-merges overrides without mutating defaults", () => {
+  const context = {};
+  vm.runInNewContext(extractFunction("mergeDeep"), context);
+  const base = { a: { x: 1, y: 2 }, b: [1, 2, 3], k: "v" };
+  assert.equal(context.mergeDeep(base, null), base);
+  assert.equal(JSON.stringify(context.mergeDeep(base, {})), JSON.stringify({ a: { x: 1, y: 2 }, b: [1, 2, 3], k: "v" }));
+  const merged = context.mergeDeep(base, { a: { y: 9 }, b: [7], k: 2 });
+  assert.equal(JSON.stringify(merged), JSON.stringify({ a: { x: 1, y: 9 }, b: [7], k: 2 }));
+  assert.equal(JSON.stringify(base), JSON.stringify({ a: { x: 1, y: 2 }, b: [1, 2, 3], k: "v" }), "defaults must not be mutated");
+});
+
+test("string layer exposes the fixed copy contract", () => {
+  for (const key of [
+    "title", "brand", "coverSeal", "footBrand", "hintLeft", "hintRight",
+    "rightsPd", "rightsMd", "markPd", "markMd", "introTag", "excerptTag",
+    "sourceOriginal", "coverCc0", "coverOrig", "coverPlaceholder",
+    "flipV", "flipH", "emptyShelf", "galleryHead", "counterTail", "liveSelect",
+    "outroTitle", "outroSub", "outroDesc", "outroLegal",
+  ]) {
+    assert.equal(typeof stringDefaults[key], "string", `STRING_DEFAULTS.${key} must exist`);
+  }
+  assert.equal(stringDefaults.rightsPd, "公有领域原著");
+  assert.equal(stringDefaults.emptyShelf, "该年代暂无可收录书目，公版与元数据条目待增补");
+});
+
+test("deriveBook keeps one derivation path for init and runtime appends", () => {
+  const context = { CONFIG: configDefaults, STR: stringDefaults };
+  vm.runInNewContext(extractFunction("deriveBook"), context);
+  vm.runInNewContext(extractFunction("deriveSource"), context);
+  const modern = { t: "测试书", y: 1990, d: "当代", r: "md", pg: 400, h: 330 };
+  context.deriveBook(modern, 2);
+  assert.equal(modern.id, 3);
+  assert.equal(modern.layout, "horizontal");
+  assert.equal(modern.rights, stringDefaults.rightsMd);
+  assert.equal(modern.bg, configDefaults.theme.bgByDynasty["当代"]);
+  assert.equal(modern.c, configDefaults.theme.palette[2]);
+  assert.equal(modern.yl, "约1990年", "missing yl falls back to a year label");
+  const ancient = { t: "古书", y: 1900, d: "明清", r: "pd" };
+  context.deriveBook(ancient, 0);
+  assert.equal(ancient.layout, "vertical");
+  assert.equal(ancient.rights, stringDefaults.rightsPd);
+  const ancientNoYl = { t: "老书", y: -300, d: "先秦", r: "pd" };
+  context.deriveBook(ancientNoYl, 1);
+  assert.equal(ancientNoYl.yl, "约前300年");
+  const coverless = { t: "无封书", r: "md" };
+  context.deriveSource(coverless);
+  assert.equal(coverless.source, stringDefaults.sourceOriginal);
+  const coverlessPd = { t: "无封古书", r: "pd" };
+  context.deriveSource(coverlessPd);
+  assert.equal(coverlessPd.source, stringDefaults.sourcePdFallback);
+  const cc0Book = { t: "有封书", r: "pd", cover: { l: "CC0", t: "溪山行旅", a: "范宽", d: "北宋", s: "u1" } };
+  context.deriveSource(cc0Book);
+  assert.ok(cc0Book.source.includes("封面：CC0《溪山行旅》"));
+  assert.ok(cc0Book.source.includes("克利夫兰艺术博物馆"));
+  const origBook = { t: "排封书", r: "md", cover: { l: "原创", t: "排封书", a: "某人", d: "", s: "" } };
+  context.deriveSource(origBook);
+  assert.equal(origBook.source, `封面：本项目原创排版封面（书名 + 作者 + 印章） · 某人`);
+});
+
+test("initial book resolution prefers params over config", () => {
+  const context = {
+    CONFIG: { initialBook: 6 },
+    BOOKS: [{ t: "甲" }, { t: "乙" }, { t: "丙" }],
+  };
+  vm.runInNewContext(extractFunction("resolveInitIndex"), context);
+  assert.equal(context.resolveInitIndex(undefined), 6);
+  assert.equal(context.resolveInitIndex(1), 1);
+  assert.equal(context.resolveInitIndex(99), -1);
+  assert.equal(context.resolveInitIndex("乙"), 1);
+  assert.equal(context.resolveInitIndex("不存在"), -1);
+});
+
+test("dynasty bar derives a union for runtime books", () => {
+  const context = {
+    DYN: dynasties,
+    BOOKS: [{ d: "先秦" }, { d: "科幻" }, { d: "先秦" }],
+  };
+  vm.runInNewContext(extractFunction("dynastyList"), context);
+  const got = context.dynastyList();
+  assert.equal(got.length, dynasties.length + 1);
+  dynasties.forEach((d, index) => assert.strictEqual(got[index], d));
+  assert.equal(got[dynasties.length], "科幻");
+});
+
+test("runtime extension surface stays guarded and cover-aware", () => {
+  assert.match(script, /function registerBooks\(list\)\{/);
+  assert.match(script, /if\(busy\|\|!Array\.isArray\(list\)\)return;/);
+  assert.match(script, /!entry\|\|!entry\.t\|\|typeof entry\.y!=="number"\|\|!entry\.d/);
+  assert.match(script, /Number\.isInteger\(b\.coverRef\)&&COVERS\[b\.coverRef\]/);
+  assert.match(script, /window\.BookSpineWall=\{/);
+  assert.match(script, /version:"1\.0\.0"/);
+  assert.match(script, /config\(patch\)\{/);
+  assert.match(script, /CONFIG=mergeDeep\(CONFIG,patch\)/);
+});
+
+test("config application wiring is pinned", () => {
+  assert.match(script, /setProperty\("--dur",CONFIG\.motionExt\.rowDur\+"ms"\)/);
+  assert.match(script, /setProperty\("--dur2",CONFIG\.motionExt\.cardFx\+"ms"\)/);
+  assert.match(script, /\$\("tlMinLabel"\)\.textContent=fmt\(CONFIG\.timeline\.min\)/);
+  assert.match(script, /\$\("tlMaxLabel"\)\.textContent=fmt\(CONFIG\.timeline\.max\)/);
+  assert.match(script, /\$\("outroLegal"\)\.innerHTML=STR\.outroLegal;/);
+  assert.match(script, /if \(!CONFIG\.params \|\| typeof location === "undefined" \|\| !location\.search\) return \{\};/);
+});
+
+test("markup fallback values mirror config defaults", () => {
+  assert.ok(html.includes(`id="tlRange" type="range" min="${configDefaults.timeline.min}" max="${configDefaults.timeline.max}"`));
+  assert.ok(html.includes(`id="tlMinLabel">前${-configDefaults.timeline.min}</span>`));
+  assert.ok(html.includes(`id="tlMaxLabel">${configDefaults.timeline.max}</span>`));
+  assert.ok(html.includes(`id="countTail">部书目 · 20 幅 CC0 + 10 幅排版封面</span>`));
+  assert.ok(html.includes(`id="hintRight">${stringDefaults.hintRight}</span>`));
+  assert.ok(html.includes(`id="outroTitle">${stringDefaults.outroTitle}</h2>`));
 });
