@@ -48,6 +48,7 @@
 | [08 配图配对（已审定）](docs/08_配图配对已审定.md) | 30 组「书 ↔ 封面」配对审定结论（20 组 CC0 公版画 + 10 组排版封面），2026-11-13 按工单 02 重配定稿 |
 | [09 配图重配方案](docs/09_重配方案.md) | 30 行重配方案：书名 / 目标画作 / 作者 / 来源 URL / 许可 / 是否排版封面 |
 | [10 审查与改进报告](docs/10_审查与改进报告.md) | 2026-11-28 代码审查、键盘/手势、安全审计、结构梳理与验证边界 |
+| [11 配置与扩展指南](docs/11_配置与扩展指南.md) | 2026-12-06 配置层：CONFIG/STRINGS/URL 参数/运行期扩展 API、硬编码清点与去向、自定义示例与验证记录 |
 
 ## 动画与交互基线
 
@@ -72,7 +73,7 @@ bash .githooks/pre-push origin HEAD
 git diff --check
 ```
 
-`tests/smoke.mjs` 只使用 Node 内置模块，检查脚本语法、30 条书目与 30 张封面映射、零网络边界、CSP、动画常量、busy 事件计数/兜底、时间轴钳制和键盘状态守卫。**入库状态（2026-12-01 核对）：`tests/` 已纳入版本控制（`git ls-files tests` 返回 `tests/smoke.mjs`，commit `23d6631`），新克隆可直接跑**。浏览器实跑仍需覆盖三视口、键盘闭环、触摸滑动、筛选后详情和 reduced-motion；`pre-push` 检查的是 Git 提交树，不替代未提交工作树的 `git diff --check` 与冒烟测试。
+`tests/smoke.mjs` 只使用 Node 内置模块，检查脚本语法、30 条书目与 30 张封面映射、零网络边界、CSP、动画常量、busy 事件计数/兜底、时间轴钳制、键盘状态守卫，以及配置层（CONFIG 默认值契约、深合并、文案键、派生路径、扩展 API 守卫）。**入库状态（2026-12-01 核对）：`tests/` 已纳入版本控制（`git ls-files tests` 返回 `tests/smoke.mjs`，commit `23d6631`），新克隆可直接跑**。浏览器实跑仍需覆盖三视口、键盘闭环、触摸滑动、筛选后详情和 reduced-motion；`pre-push` 检查的是 Git 提交树，不替代未提交工作树的 `git diff --check` 与冒烟测试。
 
 ## 书目维护
 
@@ -94,6 +95,13 @@ git diff --check
 3. 封面只接受本项目生成的 `data:image/jpeg;base64`，目标 600×840、单张 <300 KB、30 张不重复；禁止外链字体、图片、脚本或 `fetch`。
 4. 同步更新 `docs/CREDITS.md`、`docs/06`、`docs/08`、`docs/09`、`README.md` 与 `docs/INDEX.md` 的数量、顺序、体积和许可说明。
 5. 跑 `node --test tests/smoke.mjs`，再在浏览器检查筛选、详情翻页、尾页缩略图与返回书架；最后跑 `git diff --check`。
+
+## 自定义与扩展
+
+- **运行期扩展 API**：`window.BookSpineWall`（`config` / `books` / `open` / `state`），可在不改动文件的情况下追加书目、覆盖参数与文案；
+- **URL 参数**：`?filter=朝代`、`?book=序号或书名`、`?view=shelf|gallery|outro`；
+- **参数与文案层**：`CONFIG_DEFAULTS` / `STRING_DEFAULTS` 集中在 `index.html` script 头部，支持 `window.BOOKSPINE_CONFIG` 预注入深合并；
+- 字段参考、硬编码清点与去向、追加书目的封面通道与审定边界见 [docs/11_配置与扩展指南.md](docs/11_配置与扩展指南.md)。运行期追加只存在于当次会话内存中，不入库；改 `BOOKS`/`COVERS` 字面量仍按上节审定流程。
 
 ## 验收摘要
 
