@@ -17,7 +17,6 @@ FIX_LOG.md
 .qoder/
 .superpowers/
 .vscode/
-.idea/
 *.swp
 .DS_Store
 Thumbs.db
