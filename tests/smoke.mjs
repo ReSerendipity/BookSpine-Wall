@@ -4,7 +4,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+const script = html.match(/<script>([\s\S]*?)<\/script>/i)?.[1];
 assert.ok(script, "index.html must contain an inline script");
 
 function extractArray(name) {
@@ -91,7 +91,7 @@ test("cover mapping is a one-to-one inline data map", () => {
 });
 
 test("runtime keeps the zero-network resource boundary", () => {
-  const markup = html.replace(/<script>[\s\S]*?<\/script>/g, "").replace(/<style>[\s\S]*?<\/style>/g, "");
+  const markup = html.replace(/<script>[\s\S]*?<\/script>/gi, "").replace(/<style>[\s\S]*?<\/style>/gi, "");
   assert.doesNotMatch(markup, /\b(?:src|href)\s*=\s*["'](?:https?:)?\/\//i);
   assert.doesNotMatch(html, /@import\s|url\(\s*["']?https?:/i);
   assert.doesNotMatch(script, /\bfetch\s*\(|XMLHttpRequest|WebSocket/);
