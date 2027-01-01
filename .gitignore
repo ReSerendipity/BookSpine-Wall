@@ -1,10 +1,18 @@
-# §13.1 统一 ignore 模板（两条基线；既有规则保留不覆盖）
-/local/      # 仅本地容器（§13.1）
-AGENTS.md    # §7 家族（无斜线，匹配任意深度）
+# 仅本地容器（§13.1；ADR-0019 四段式）。
+# 写法铁律：git 无法在父目录被排除时重新包含其子文件——必须先排除目录内容再逐级反包含；
+# 禁止在 /local/ 之后直接叠 !local/agents/GOTCHAS.md（实测不生效，git check-ignore 仍命中）。
+/local/*
+!/local/agents/
+/local/agents/*
+# 自进化台账两份入库（ADR-0019）；其余 local/** 一律仅本地，含 .ledger-baseline.json
+!/local/agents/GOTCHAS.md
+!/local/agents/REVISION_LOG.md
 
-# 本地专用文档（治理约定：AGENTS.md 家族仅本地保留，不上传）
+# §7：AGENTS.md 家族一律仅本地保留（无斜线模式，匹配任意深度）
 AGENTS.md
 AGENTS.*.md
+
+# 本地专用文档（治理约定：仅本地保留，不上传）
 docs/agents/*
 !docs/agents/GOTCHAS.md
 !docs/agents/REVISION_LOG.md

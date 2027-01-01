@@ -1,70 +1,83 @@
 # BookSpine-Wall
 
-> 把 30 部书目按成书年代排成一面可浏览的 3D 书脊墙，点击任一本即以「手卷展开」读到封面与导读，并可在年代轴、朝代筛选与画廊之间切换。
+[![CI](https://github.com/ReSerendipity/BookSpine-Wall/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ReSerendipity/BookSpine-Wall/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-| 项 | 值 |
-|---|---|
-| 可见性 | 公开仓库（Public） |
-| 默认分支 | `main` |
-| 当前阶段 | **已交付并持续维护**：首版端到端验收基线为 2026-11-07；其后完成 2026-11-13 配图重配、2026-11-28/29 文档时效审查 |
-| 交付物 | 根目录 `index.html`，单文件约 3.43 MB（含 **20 幅 CC0 公版画 + 10 幅原创排版封面** base64 内联），CSS/JS/图片全部内联，**零网络请求**；演示成片 `media/bookspine-demo.mp4`（1920×1080 / 24fps / 38s） |
-| 许可 | MIT（覆盖代码与 10 幅原创排版封面，见 `LICENSE`）；20 幅公版图像另按 CC0 / 公有领域注明，逐张见 [`docs/CREDITS.md`](docs/CREDITS.md) |
+把 30 部中国经典书目按成书年代排成一面可浏览的 CSS 3D 书脊墙，点击任一本即以「手卷展开」读到封面、导读与原文节选，并可在年代轴、朝代筛选与画廊之间切换。
+
+整个应用就是一个 `index.html`（约 3.43 MB）：CSS、JavaScript 与 30 幅封面全部内联，**零网络请求**，无需安装、无需构建、不联网也能双击打开。
+
+![书架视图：居中聚焦《史记》，顶部为年代轴与朝代筛选](docs/assets/readme-shelf-20270101.jpg)
+
+## 界面一览
+
+**书架**：30 部书目按成书年代升序连排成横墙，选中项居中并前移放大为完整封面，背景主题色随书切换；顶部年代轴可拖动定位。
+
+**展卷详情**：卷轴轴杆与马赛克溶解过渡，古籍竖排右翻、1956 年后横排左翻，`x/30` 翻页；26 部公版书各附 40–90 字原文节选与自撰导读。
+
+![展卷详情：居中展示《史记》封面与导读，底部为翻页控件](docs/assets/readme-detail-20270101.jpg)
+
+**朝代筛选**：顶部 7 段朝代标签（全部 / 先秦 / 汉魏六朝 / 唐宋 / 明清 / 现代 / 当代）筛选并重排书墙。
+
+![选择「汉魏六朝」后，书墙与画廊仅保留该年代的 5 部书目](docs/assets/readme-shelf-filter-20270101.jpg)
+
+**按年代画廊**：30 部书目以瀑布流卡片按年代呈现，点击卡片进入展卷。
+
+![画廊视图：30 条按年代排列的书目卡片](docs/assets/readme-gallery-20270101.jpg)
+
+**关于页**：版权与素材说明，附 30 幅封面缩略图。
+
+![关于页：书脊经典标题、版权与素材说明](docs/assets/readme-about-20270101.jpg)
+
+演示成片（1920×1080，38s）：[media/bookspine-demo.mp4](media/bookspine-demo.mp4)
 
 ## 快速开始
 
-双击 `index.html` 即可，无需安装、无需构建、无需联网。
+双击 `index.html` 即可。也可以从仓库根目录起一个本地静态服务：
+
+```bash
+python -m http.server 8000
+```
 
 | 操作 | 效果 |
 |---|---|
-| `←` `→` / 左右箭头 / 滚轮 | 翻阅书墙；详情页切换上一部/下一部 |
-| `Enter` / `Space` / 点击居中封面 | 展卷进入详情；书脊与画廊卡片也支持两种键 |
+| `←` `→` / 左右箭头 / 滚轮 | 翻阅书墙；详情页切换上一部 / 下一部 |
+| `Enter` / `Space` / 点击居中封面 | 展卷进入详情；书脊与画廊卡片同样支持 |
 | `Esc` /「合上」 | 回到书墙，并把焦点还给触发控件 |
-| 顶部年代轴拖动或左右键 | 定位到最近年代的书；动画期间数值会回弹到当前书 |
+| 顶部年代轴拖动或左右键 | 定位到最近年代的书 |
 | 朝代标签（7 段） | 筛选并重排书墙；详情页暂时禁用，避免状态分叉 |
 | 移动端左右滑动 | 书墙翻书；详情页切换书目，纵向滚动保持原生 |
 | 「书架 / 画廊 / 关于」 | 切换视图 |
 
-## 首版内容
+## 自定义与扩展
+
+- **运行期 API**：`window.BookSpineWall`（`config` / `books` / `open` / `state`），可在控制台追加书目、覆盖参数与文案。
+- **URL 参数**：`?filter=朝代`、`?book=序号或书名`、`?view=shelf|gallery|outro`，例如 `index.html?filter=唐宋&book=漱玉词`。
+- **参数与文案层**：`CONFIG_DEFAULTS` / `STRING_DEFAULTS` 位于 `index.html` script 头部，支持用 `window.BOOKSPINE_CONFIG` 预注入深合并。
+
+字段参考、硬编码去向、追加书目的封面通道与审定边界见 [docs/11_配置与扩展指南.md](docs/11_配置与扩展指南.md)。运行期追加只存在于当次会话内存，不入库；改动 `BOOKS` / `COVERS` 字面量仍需重走素材配对与许可审定。
+
+## 内容与许可
 
 - **30 部书目**：27 部公有领域原著 + 3 部当代「仅书目元数据」条目（只收书名、作者、年代、体裁，不含原文与演绎内容）。
-- **书墙**：CSS 3D 书脊连排成横墙、按年代升序、选中项居中并沿 Z 轴前置放大为完整封面；两侧以素书脊延伸填充；背景主题色随所选书切换。
-- **展卷**：卷轴轴杆 + 24×16 马赛克溶解过渡；古籍竖排右翻、1956 年后横排左翻；`x/30` 翻页；**26 本公版书各附 40–90 字原文节选**（竖排/横排均有正文区，可直接读），引文、自撰导读、超大序号、封面来源标注。
-- **画廊 / 关于**：按年代瀑布流卡片；版权与素材说明页；20 幅 CC0 公版画与 10 幅原创排版封面混排。
-- **工程**：键盘/触摸全通道、`busy` 动画锁、焦点转移与返回、筛选/年代轴状态同步、三视口响应式、`prefers-reduced-motion` 下功能完整；CSP 显式限制为本地内联资源。
+- **30 幅封面**：20 幅取自克利夫兰艺术博物馆 Open Access 的 CC0 公版藏品（中国画 19 幅 + 公版照片 1 幅），逐条核对 `share_license_status=CC0` 并留来源链接；另 10 幅为本项目原创排版封面（书名 + 作者 + 朝代 + 印章）。
+- **许可**：代码与 10 幅原创排版封面采用 [MIT](LICENSE)；20 幅公版图像按 CC0 / 公有领域注明。逐张署名与来源见 [docs/CREDITS.md](docs/CREDITS.md)。
 
-> **封面素材为 20 幅 CC0 公版画 + 10 幅原创排版封面**：20 幅取自克利夫兰艺术博物馆 Open Access 的 **CC0** 藏品（中国画 19 幅 + 公版照片 1 幅），逐条核对 `share_license_status=CC0` 并留来源链接，见 `06_素材通道与公版名画核对.md`。另 10 部书目（《论语》《左传》《孟子》《楚辞》《史记》《杜工部集》《西游记》《呐喊》《平凡的世界》《红高粱家族》）在公版通道内无对应作者像 / 本事图 / 书名图像，改用**本项目原创排版封面**（书名 + 作者 + 朝代 + 印章）。30 本书各配一幅不重复的封面，配对经审定（见 `08_配图配对已审定.md`），**并非视频中该书的原配对名画**，界面已逐条标注。
+古籍原文按《著作权法》公有领域口径收录并署名；现代点校本、注释本、译本、插画本与排印版式均未使用。封面为经审定的「公版画 / 原创排版封面」组合，并非视频原配对名画，界面内已逐条标注。
 
 ## 文档
 
-| 文档 | 内容 |
-|---|---|
-| [01 视频内容分析报告](docs/01_视频内容分析报告.md) | 媒体参数、逐秒时间轴、四个视图、交互与视觉元素清单 |
-| [02 GitHub 检索与轮子判定报告](docs/02_GitHub检索与轮子判定报告.md) | 关键词检索、候选仓库匹配度、本地文档核查、自主开发判定 |
-| [03 书墙开发需求规格说明](docs/03_书墙开发需求规格说明.md) | 需求基线 v1.1：布局 / 交互 / 视觉 / 数据规格、验收标准、已拍板决策、公版合规口径（历史；配图口径已被 06/08/09 取代） |
-| [04 验收记录（已归档）](_archive/执行记录/2026-11/04_验收记录.md) | 三视口、console、12 项交互、截图字节差，以及补做的视觉对照验收 |
-| [05 视觉对照审查与整改（已归档）](_archive/执行记录/2026-11/05_视觉对照审查与整改.md) | 成品 vs 视频逐视图并排审查、差距清单、两轮整改结果、素材通道打通后的收敛情况 |
-| [06 素材通道与公版名画核对](docs/06_素材通道与公版名画核对.md) | 通道探测实测、CC0 采集方法、20 幅 CC0 公版画逐条核对表、10 幅排版封面判定依据与来源链接 |
-| [07 复刻度评估（已归档）](_archive/执行记录/2026-11/07_复刻度评估.md) | 8 维度 60 项要素逐条判定的加权评分表（v2 已修正权重口径）、短板排序与提升路径 |
-| [08 配图配对（已审定）](docs/08_配图配对已审定.md) | 30 组「书 ↔ 封面」配对审定结论（20 组 CC0 公版画 + 10 组排版封面），2026-11-13 按工单 02 重配定稿 |
-| [09 配图重配方案](docs/09_重配方案.md) | 30 行重配方案：书名 / 目标画作 / 作者 / 来源 URL / 许可 / 是否排版封面 |
-| [10 审查与改进报告](docs/10_审查与改进报告.md) | 2026-11-28 代码审查、键盘/手势、安全审计、结构梳理与验证边界 |
-| [11 配置与扩展指南](docs/11_配置与扩展指南.md) | 2026-12-06 配置层：CONFIG/STRINGS/URL 参数/运行期扩展 API、硬编码清点与去向、自定义示例与验证记录 |
+- [docs/INDEX.md](docs/INDEX.md)：全部仓内文档索引
+- [docs/11_配置与扩展指南.md](docs/11_配置与扩展指南.md)：CONFIG / STRINGS / URL 参数 / 运行期 API
+- [docs/CREDITS.md](docs/CREDITS.md)：封面素材逐条署名
+- [docs/06_素材通道与公版名画核对.md](docs/06_素材通道与公版名画核对.md) 与 [docs/08_配图配对已审定.md](docs/08_配图配对已审定.md)：CC0 核对表与 30 组配图审定结论
+- [docs/10_审查与改进报告.md](docs/10_审查与改进报告.md)：代码审查、可达性与验证边界
 
-## 动画与交互基线
+版本变更与历史验收记录见 [docs/INDEX.md](docs/INDEX.md) 与 [_archive/INDEX.md](_archive/INDEX.md)。
 
-| 环节 | 基线 | 说明 |
-|---|---:|---|
-| 书排/书脊位移 | 680 ms | CSS `--dur`；busy 必须等书排 `transform` 收敛 |
-| 焦点卡抬起 | 140 ms | 两段式抽卡第一段 |
-| 焦点卡归位 | 300 ms | 第二段；两段合计 440 ms |
-| busy 兜底 | 720 ms | 覆盖书排 680 ms；正常路径由 3 个 `transitionend` 解锁 |
-| 马赛克溶解 | 520 ms + 最大 219 ms 延迟 | 32×20 瓦片，末块约 739 ms 结束 |
-| 溶解兜底 | 900 ms | 事件缺失时解除 busy |
-| reduced-motion | 立即到位 | CSS `.01ms`，JS 不等待动画事件 |
+## 开发与验证
 
-移动端手势基线：单指、水平位移 ≥48 px、水平/纵向比 >1.2、时长 ≤800 ms；滑动后 350 ms 内抑制合成点击。
-
-## 自测命令
+仓库只需 Node.js（跑测试）与 Python（可选，起本地静态服务；页面本身纯静态）：
 
 ```bash
 node --test tests/smoke.mjs
@@ -73,50 +86,14 @@ bash .githooks/pre-push origin HEAD
 git diff --check
 ```
 
-`tests/smoke.mjs` 只使用 Node 内置模块，检查脚本语法、30 条书目与 30 张封面映射、零网络边界、CSP、动画常量、busy 事件计数/兜底、时间轴钳制、键盘状态守卫，以及配置层（CONFIG 默认值契约、深合并、文案键、派生路径、扩展 API 守卫）。**入库状态（2026-12-01 核对）：`tests/` 已纳入版本控制（`git ls-files tests` 返回 `tests/smoke.mjs`，commit `23d6631`），新克隆可直接跑**。浏览器实跑仍需覆盖三视口、键盘闭环、触摸滑动、筛选后详情和 reduced-motion；`pre-push` 检查的是 Git 提交树，不替代未提交工作树的 `git diff --check` 与冒烟测试。
+`tests/smoke.mjs` 仅使用 Node 内置模块，覆盖脚本语法、30 条书目与 30 张封面映射、零网络边界、CSP、动画常量、busy 事件计数与兜底、时间轴钳制、键盘状态守卫与配置层契约。CI 在 push / PR 时运行同一测试。
 
-## 书目维护
+参与贡献请基于 `main` 分支提交，提交信息附 DCO `Signed-off-by`，不 force push；安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。
 
-唯一数据源在 `index.html`：`BOOKS` 是书目，`COVERS` 是内联封面，`COVER_MAP` 是位置映射。`BOOKS.sort((a,b)=>a.y-b.y)` 在运行时按年代排序并派生 `id`，因此文档中的 `#` 必须使用排序后的顺序。
+## English
 
-| 字段 | 规则 |
-|---|---|
-| `t/p/y/yl` | 书名 / 拼音 / 排序年份 / 展示年代；改 `y` 会改变排序与封面位置 |
-| `d` | 必须属于 `DYN` 七段之一 |
-| `a/g/i` | 作者 / 体裁 / 自撰导读；不得冒充现代演绎作品 |
-| `q/x` | 可确认的原著摘录；当代元数据条目必须留空 |
-| `pg/h` | 页数量级估算 / 书脊高度；`pg` 只用于厚度映射 |
-| `r` | `pd` 公有领域原著；`md` 仅书目元数据 |
+**BookSpine-Wall** arranges 30 classic Chinese books into a browsable CSS 3D spine wall ordered by date. Click any spine to unroll a handscroll detail view with cover art, an original reading guide and, for 26 public-domain titles, a short excerpt; switch between the shelf, a chronological gallery and an about view, and narrow the shelf by dynasty or the interactive timeline.
 
-维护步骤：
+The whole app is a single offline `index.html` (~3.43 MB) with all CSS, JavaScript and cover images inlined — zero network requests. Open it directly in a browser, or run `python -m http.server 8000`. Runtime customization is available through URL parameters (`?filter=`, `?book=`, `?view=`), `window.BOOKSPINE_CONFIG` and `window.BookSpineWall`; see [docs/11_配置与扩展指南.md](docs/11_配置与扩展指南.md) (Chinese).
 
-1. 先读 `docs/06`、`docs/08`、`docs/09` 和 [`docs/CREDITS.md`](docs/CREDITS.md)；换书或换图必须重走配对与许可审定。
-2. 改 `BOOKS` 后按年代重排核对 `id`；插书、删书或改年代都会重排 `COVER_MAP`，不能只追加数组。
-3. 封面只接受本项目生成的 `data:image/jpeg;base64`，目标 600×840、单张 <300 KB、30 张不重复；禁止外链字体、图片、脚本或 `fetch`。
-4. 同步更新 `docs/CREDITS.md`、`docs/06`、`docs/08`、`docs/09`、`README.md` 与 `docs/INDEX.md` 的数量、顺序、体积和许可说明。
-5. 跑 `node --test tests/smoke.mjs`，再在浏览器检查筛选、详情翻页、尾页缩略图与返回书架；最后跑 `git diff --check`。
-
-## 自定义与扩展
-
-- **运行期扩展 API**：`window.BookSpineWall`（`config` / `books` / `open` / `state`），可在不改动文件的情况下追加书目、覆盖参数与文案；
-- **URL 参数**：`?filter=朝代`、`?book=序号或书名`、`?view=shelf|gallery|outro`；
-- **参数与文案层**：`CONFIG_DEFAULTS` / `STRING_DEFAULTS` 集中在 `index.html` script 头部，支持 `window.BOOKSPINE_CONFIG` 预注入深合并；
-- 字段参考、硬编码清点与去向、追加书目的封面通道与审定边界见 [docs/11_配置与扩展指南.md](docs/11_配置与扩展指南.md)。运行期追加只存在于当次会话内存中，不入库；改 `BOOKS`/`COVERS` 字面量仍按上节审定流程。
-
-## 验收摘要
-
-本机 Edge + `playwright-core` 1.64.1 无头实跑：三视口（1440×900 / 1280×820 / 390×844）无横向溢出、控件在视口内、**console 错误 0**；12 项交互检查全通过（键盘闭环、双版式、筛选 3/30、画廊、尾页、reduced-motion、截图字节差）。完整数据与截图见 `_archive/执行记录/2026-11/04_验收记录.md`。封面素材落地后再次复验（2026-11-07 CC0 公版画接入、2026-11-13 重配为 20 幅 CC0 公版画 + 10 幅原创排版封面两轮）：三视口、console 0、12 项交互仍全绿，逐张目视复核。
-
-**复刻度自评：综合 98%**（结构/功能 98%，视觉/素材 98%），评分表见 `_archive/执行记录/2026-11/07_复刻度评估.md`，可逐条复核。
-
-> 口径更正：v1 评分权重之和为 103%（D 加权重时未下调其他项），v1 报的 95% 按修正口径实为 92%；v2 已把权重归一为 100% 并重算。要素命中率不等于观感相似度——封面配对为审定后的「公版画 / 排版封面」组合，并非视频原作配对，动效节奏也未逐帧对齐，观感估计 90–93%。
-
-## 版权口径
-
-《著作权法》（2020 修正）：§23 自然人作品财产权保护期为作者终生 + 逝世后 50 年 → 公版原著可收录；§22 署名权等人身权永久 → 必须正确署名、不得篡改；§13 演绎作品（现代点校本、注释本、译本、插画本、剧照）仍受保护，本页未使用；§37 版式设计权 10 年 → 不复制现代排印本版式。**「书是公版」不等于「封面图是公版」**，名画需独立核对 PD/CC0 来源许可。本页 20 幅公版图像逐条核对 CMA `share_license_status=CC0` 并保留来源链接，另 10 幅为本项目原创排版封面（随 MIT 发布）；配对经审定，不冒充视频原配对。
-
-## 仓库约定
-
-- 分支 `main`；提交使用规范 commit message 并附 DCO `Signed-off-by`。
-- `AGENTS.md` 家族与 `docs/README.internal.md` 为本地专用文件，不入库。
-- 禁止 force push。
+Code and the 10 original typographic covers are MIT-licensed ([LICENSE](LICENSE)); the 20 public-domain/CC0 artworks from the Cleveland Museum of Art are credited per image in [docs/CREDITS.md](docs/CREDITS.md). Run `node --test tests/smoke.mjs` to verify the build.

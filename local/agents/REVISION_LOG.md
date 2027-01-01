@@ -6,5 +6,4 @@
 
 | 自进化版本 | 日期 | 触发原因 | 更新内容摘要 | 对应项目版本 | 已校验 |
 | :---: | ---------- | --- | --- | :---: | :-: |
-
-> 尚无正式修订行：本仓尚未发生“更新根 `AGENTS.md`”的自进化动作；首次发生时按协议追加，不沿用模板占位日期。
+| v1.0 | 2027-01-01 | D6 只读治理审查整改：同步仓库已公开后的结构与状态 | 头部日期升至 2027-01-01；§4 补 `node --test tests/smoke.mjs`、`git diff --check` 并注明 pre-push 已接线；§5 改写为公开仓现状（`ci.yml` smoke job、ruleset `governance-baseline` + `tag-protection-v`、`dependabot.yml`、`.coderabbit.yaml`、`SECURITY.md` PVR=true、`CODE_OF_CONDUCT.md`、`core.hooksPath=.githooks`）；§7 索引补 `docs/11`、`docs/CREDITS.md`、`local/agents` 两份台账并把旧日期按 git 最后提交日校正；§8 补台账写入约定与存量 `docs/agents/**` 认定 | —（distribution=none） | 是 |
